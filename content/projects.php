@@ -60,6 +60,18 @@ $projects = [
         'spotlight' => true, // full case study on the home page
     ],
 
+    'ledgora' => [
+        'title' => 'Ledgora',
+        'category' => 'SaaS Products',
+        'industry' => 'fintech',
+        'services' => ['saas-product-development', 'web-application-development', 'custom-software-development'],
+        'summary' => 'Multi-tenant accounting SaaS that puts CA firms, their staff, client businesses, and those businesses\' customers on the same books.',
+        'overview' => 'Ledgora is an accounting platform for accounting firms and the businesses they serve. A firm manages all its clients from one dashboard and assigns staff to each client. Each business controls what its accountant can see and do, and its customers get their own portal.',
+        'features' => ['Firm dashboard across all client businesses', 'Staff invitations, roles, and client assignments', 'Client-controlled accountant access', 'Double-entry books, quotations, sales and purchase invoices, credit and debit notes', 'Bank reconciliation with statement import', 'Day book, ledgers, trial balance, P&L, balance sheet, and ageing reports with PDF and Excel export', 'Optional maker-checker approval with an audit log', 'Customer portal with documents and messages', 'GST support for India, with configurable currency, financial year, and tax types', 'Subscription plans with a free trial'],
+        'tech' => ['Laravel', 'PHP', 'Bootstrap', 'jQuery'],
+        'url' => 'https://ledgora.aaochaletaxi.com/',
+    ],
+
     'riffora' => [
         'title' => 'Riffora',
         'category' => 'SaaS Products',
@@ -214,6 +226,18 @@ $projects = [
         'url' => null, // login-only application
     ],
 
+    'digital-yojana-billing-portal' => [
+        'title' => 'Digital Yojana Billing Portal',
+        'category' => 'Web Applications',
+        'industry' => 'saas-business-software',
+        'services' => ['custom-software-development', 'web-application-development'],
+        'summary' => 'Billing portal for government scheme (yojana) works, covering project costing, vendor and material masters, and print-ready invoices, master rolls, and summaries.',
+        'overview' => 'The Digital Yojana Billing Portal (DYBP) manages billing for works under government schemes such as MGNREGA and PMAY. Operators record material and labour costs for each project and print the required documents, while admins see costs by month and by scheme.',
+        'features' => ['Project-wise material and labour costing', 'Print-ready invoices, master rolls, and summaries', 'Dashboard with monthly expenditure trend and scheme-wise totals', 'Vendor, material, labour type, and scheme masters', 'District, block, and panchayat location masters', 'Admin and operator roles', 'Hindi transliteration for data entry'],
+        'tech' => ['Laravel', 'PHP', 'Bootstrap', 'jQuery', 'DataTables', 'Chart.js'],
+        'url' => null, // login-only application
+    ],
+
     'eventbus' => [
         'title' => 'EventBus',
         'category' => 'Web Applications',
@@ -346,6 +370,18 @@ $projects = [
         'features' => ['Dynamic content management', 'Programme and event pages', 'Research and blog sections'],
         'tech' => ['Laravel', 'PHP', 'MySQL'],
         'url' => 'https://www.freedomfromdiabetes.org/',
+    ],
+
+    'cliqandgrow' => [
+        'title' => 'Cliqandgrow',
+        'category' => 'Websites',
+        'industry' => 'fintech',
+        'services' => ['website-design-development'],
+        'summary' => 'Stock market advisory website with service plans, consultation lead forms, a blog, and a market ticker.',
+        'overview' => 'A website for a stock market advisory business offering Equity, Futures & Options, and Commodity research. Visitors can compare advisory services, read market insights, and request a consultation or call back.',
+        'features' => ['Advisory service listings with detail pages', 'Consultation and call-back lead forms', 'Market insights blog', 'Market index ticker on the home page', 'Promotional popup and WhatsApp contact'],
+        'tech' => ['Laravel', 'PHP'],
+        'url' => 'https://cliqandgrow.com/',
     ],
 
     'interior-design-website' => [

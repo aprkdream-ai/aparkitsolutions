@@ -3,7 +3,7 @@
 _Last updated: 2026-11-06_
 
 ## Stage
-Live on Hostinger (aparkitsolutions.com, PHP 8.3, behind the Hostinger CDN, SSL active). Enterprise repositioning (2026-11-06) is built and verified locally. **Next: owner review, then deploy** (see that section below).
+Live on Hostinger (aparkitsolutions.com, PHP 8.3, behind the Hostinger CDN, SSL active). **Last deployed 2026-12-04** (commit 04fc367: everything through the enterprise repositioning, SEO fixes and the 3 new projects); smoke tests passed. Server layout: release unpacked in `domains/aparkitsolutions.com/public_html` (root `.htaccess` rewrites to `public/`); the server `.env` is kept; backup at `domains/aparkitsolutions.com/backup-20261204.tgz`.
 
 ## Done
 - Laravel 13 site, no database or Node; all pages (home, about, 11 services, portfolio, 9 industries, blog, contact, legal, errors)

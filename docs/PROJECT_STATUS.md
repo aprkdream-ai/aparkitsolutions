@@ -3,7 +3,7 @@
 _Last updated: 2026-12-12_
 
 ## Stage
-Live on Hostinger (aparkitsolutions.com, PHP 8.3, behind the Hostinger CDN, SSL active). **Last deployed 2026-12-04** (commit 04fc367: everything through the enterprise repositioning, SEO fixes and the 3 new projects); smoke tests passed. Server layout: release unpacked in `domains/aparkitsolutions.com/public_html` (root `.htaccess` rewrites to `public/`); the server `.env` is kept; backup at `domains/aparkitsolutions.com/backup-20261204.tgz`.
+Live on Hostinger (aparkitsolutions.com, PHP 8.3, behind the Hostinger CDN, SSL active). **Last deployed 2026-12-12** (commit 93e9ada: Build/Deploy/Manage, admin panel, MySQL content); smoke tests passed. Server layout: release unpacked in `domains/aparkitsolutions.com/public_html` (root `.htaccess` rewrites to `public/`); the server `.env` is kept; rollback copy in `domains/aparkitsolutions.com/previous-20261212` plus `backup-20261212.tgz`.
 
 ## Done
 - Laravel 13 site, no database or Node; all pages (home, about, 11 services, portfolio, 9 industries, blog, contact, legal, errors)
@@ -52,7 +52,7 @@ Before: A- overall (On-page A+, GEO A+, Performance A-, Usability C, Links D+). 
 - Note (local only): this Mac's IPv6 route to smtp.gmail.com times out, so local mail sends may hang; production is unaffected
 
 ## Next recommended task
-Owner review of "Build, Deploy, Manage" below, then deploy per `DEPLOYMENT.md`.
+Owner review of "Build, Deploy, Manage" below (live since 2026-12-12).
 
 ## SEO & conversion pass (2026-11-03)
 - Home hero: descriptive H1 "Custom Software Development for Growing Businesses"; the slogan became the kicker `<p>` (no longer inside the H1); secondary CTA "View Our Work" → portfolio. Home service grid shows the first 9 services (3×3); `/services` lists all
@@ -93,7 +93,7 @@ The host rewrites into `/public`, so `/public/*` served an indexable, self-canon
 - A/B against an old copy needs a real `vendor/` copy: a symlink makes Composer load the current `app/` classes
 - Single Lighthouse runs can be wildly wrong (one production run showed TBT 9.8 s; reruns 10–20 ms). Use the median of several
 
-## Build, Deploy, Manage (2026-12-12, NOT deployed)
+## Build, Deploy, Manage (2026-12-12, deployed)
 - New business line: servers, cloud, DevOps. Home H1 is now "Build, Deploy & Manage Your Digital Infrastructure."; services are grouped by `stage` in `content/service-groups.php`
 - 10 root-level service pages in `content/services-infrastructure.php` (`'root' => true`): server-management, vps-server-setup, server-migration, cloud-infrastructure, laravel/nodejs/python-deployment, devops-services, server-maintenance, white-label-development. Always link with `service_url($service)`; `/services/{slug}` 301s to them
 - `/saas-development`, `/erp-crm-development`, `/ai-development` 301 to the existing service pages (no duplicates)
@@ -111,7 +111,7 @@ The host rewrites into `/public`, so `/public/*` served an indexable, self-canon
 - Server PHP limits: `upload_max_filesize` ≥ 4M and `post_max_size` ≥ 16M
 - Old attachments are not deleted automatically; clear them in line with the privacy policy
 
-## Admin panel (2026-12-12, NOT deployed)
+## Admin panel (2026-12-12, deployed)
 - `/admin`: services, portfolio, blog, industries, solutions, country pages, service groups, FAQs, team, testimonials, tech stack, texts of the fixed pages, SEO titles, contact details, socials, tracking IDs, legal pages
 - Off until `CONTENT_DATABASE=true`; setup in `DEPLOYMENT.md` §3b. No extra packages
 - If the database fails while the cache is empty, the public site falls back to the files in `content/`

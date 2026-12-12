@@ -15,6 +15,6 @@
         @if ($project['draft'])<span class="badge badge--draft">Draft · sample</span>@endif
         <{{ $tag }} class="card-title"><a href="{{ route('portfolio.show', $project['slug']) }}">{{ $project['title'] }}</a></{{ $tag }}>
         <p>{{ $project['summary'] }}</p>
-        <span class="link-arrow" aria-hidden="true">View case study <x-icon name="arrow-right" /></span>
+        <span class="link-arrow" aria-hidden="true">{{ txt('portfolio.view-case-study') }} <x-icon name="arrow-right" /></span>
     </div>
 </article>

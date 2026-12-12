@@ -1,10 +1,10 @@
 @if ($paginator->hasPages())
-    <nav aria-label="Pagination">
+    <nav aria-label="{{ txt('common.pagination') }}">
         <ul class="pagination">
             @if ($paginator->onFirstPage())
-                <li class="is-disabled" aria-disabled="true"><span aria-hidden="true">‹</span><span class="visually-hidden">Previous page</span></li>
+                <li class="is-disabled" aria-disabled="true"><span aria-hidden="true">‹</span><span class="visually-hidden">{{ txt('common.previous-page') }}</span></li>
             @else
-                <li><a href="{{ $paginator->currentPage() === 2 ? $paginator->path() : $paginator->previousPageUrl() }}" rel="prev" aria-label="Previous page">‹</a></li>
+                <li><a href="{{ $paginator->currentPage() === 2 ? $paginator->path() : $paginator->previousPageUrl() }}" rel="prev" aria-label="{{ txt('common.previous-page') }}">‹</a></li>
             @endif
 
             @foreach ($elements as $element)
@@ -23,9 +23,9 @@
             @endforeach
 
             @if ($paginator->hasMorePages())
-                <li><a href="{{ $paginator->nextPageUrl() }}" rel="next" aria-label="Next page">›</a></li>
+                <li><a href="{{ $paginator->nextPageUrl() }}" rel="next" aria-label="{{ txt('common.next-page') }}">›</a></li>
             @else
-                <li class="is-disabled" aria-disabled="true"><span aria-hidden="true">›</span><span class="visually-hidden">Next page</span></li>
+                <li class="is-disabled" aria-disabled="true"><span aria-hidden="true">›</span><span class="visually-hidden">{{ txt('common.next-page') }}</span></li>
             @endif
         </ul>
     </nav>

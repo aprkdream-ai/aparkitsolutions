@@ -2,7 +2,7 @@
 
 ## Requirements
 - PHP **8.3+**, with extensions: ctype, curl, fileinfo, mbstring, openssl, tokenizer, xml, dom, filter. Tested locally on PHP 8.4 (CLI) and 8.5 (FPM with Apache).
-- Apache or LiteSpeed with `.htaccess` (mod_rewrite). No database, Node.js, or cron is needed.
+- Apache or LiteSpeed with `.htaccess` (mod_rewrite). No Node.js or cron is needed. The admin panel needs MySQL plus the pdo_mysql and gd extensions.
 
 ## 1. Build locally
 ```sh
@@ -36,6 +36,15 @@ For any other environment, copy `.env.example` to `.env`, then:
 - Keep `APP_DEBUG=false`, `CONTENT_SHOW_DRAFTS=false`, `SITE_INDEXABLE=true` (use `false` on staging)
 - `FORCE_CANONICAL_URL=true` **only after** HTTPS works (this redirects http→https and non-canonical hosts)
 - Behind Cloudflare or another proxy: set `TRUSTED_PROXIES=*` so HTTPS is detected without redirect loops
+
+## 3b. Admin panel (`/admin`)
+1. Create a MySQL database and user in hPanel. In the server `.env` set `CONTENT_DATABASE=true`, `DB_CONNECTION=mysql`, `DB_HOST=localhost`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`.
+2. Over SSH: `php artisan migrate --force && php artisan content:import && php artisan admin:create you@example.com`
+3. `public/uploads` must be writable. Uploaded images live there: never delete it during an update.
+- Later updates: run `php artisan migrate --force` and `php artisan cache:clear`. `content:import` never overwrites existing entries; `--fresh` replaces them all.
+- Once live, the database is the source of truth: changes to `content/*.php` no longer reach the site (except new keys in `texts.php`). Back up the database and `public/uploads` before each update.
+- Enquiries saved before the admin existed: `php artisan enquiries:import` copies them into the inbox (safe to repeat).
+- Forgotten password: run `admin:create` again with the same email.
 
 ## 4. Permissions and caches (SSH or the hosting terminal)
 ```sh

@@ -39,8 +39,8 @@ class PageController extends Controller
     {
         return view('pages.solutions', [
             'seo' => Seo::make(
-                'Business Problems We Solve With Custom Software',
-                'Disconnected systems, manual processes, weak reporting, and legacy software: see how APARK IT Solutions approaches common operational problems.',
+                txt('seo.business-problems-we-solve-with-custom'),
+                txt('seo.disconnected-systems-manual-processes-weak-reporting'),
                 ['breadcrumbs' => ['Solutions' => null]]
             ),
             'solutions' => Content::solutions(),
@@ -51,8 +51,8 @@ class PageController extends Controller
     {
         return view('pages.about', [
             'seo' => Seo::make(
-                'About Us — Software Development Team',
-                'Learn about APARK IT Solutions: founder Anil Prajapati, our team and values, and the practical approach we bring to software, server, and automation projects.',
+                txt('seo.about-us-software-development-team'),
+                txt('seo.learn-about-apark-it-solutions-founder'),
                 ['breadcrumbs' => ['About' => null]]
             )->schema(Seo::organization()),
             'tech' => Content::list('tech'),
@@ -86,7 +86,7 @@ class PageController extends Controller
     public function thankYou()
     {
         return view('pages.thank-you', [
-            'seo' => Seo::make('Thank You for Your Enquiry', 'Your enquiry has been received. See what happens next, or explore our recent projects and articles while you wait for our reply.')->noindex(),
+            'seo' => Seo::make(txt('seo.thank-you-for-your-enquiry'), txt('seo.your-enquiry-has-been-received-see'))->noindex(),
         ]);
     }
 
@@ -104,6 +104,6 @@ class PageController extends Controller
             $seo->noindex();
         }
 
-        return view('pages.legal.'.$page, compact('seo', 'title'));
+        return view('pages.legal.'.$page, compact('seo', 'title', 'page'));
     }
 }

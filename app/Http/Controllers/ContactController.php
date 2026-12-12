@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ContactRequest;
 use App\Mail\ContactAcknowledgement;
 use App\Mail\ContactSubmitted;
+use App\Models\Enquiry;
 use App\Support\Captcha;
+use App\Support\Cms;
 use App\Support\Content;
 use App\Support\Seo;
 use Illuminate\Http\Request;
@@ -21,16 +23,16 @@ class ContactController extends Controller
     public const MIN_FILL_SECONDS = 3;
 
     /** Confirmation shown by the AJAX response before the browser moves to the thank-you page. */
-    protected string $sentTitle = 'Thank you, your message has been sent.';
+    protected string $sentTitle = 'contact.thank-you-your-message-has-been';
 
-    protected string $sentMessage = 'We have received your enquiry and will get back to you as soon as possible.';
+    protected string $sentMessage = 'contact.we-have-received-your-enquiry-and';
 
     public function show(Request $request)
     {
         return view('pages.contact', [
             'seo' => Seo::make(
-                'Contact Us — Start a Project',
-                'Tell us about your software, website, app, or automation project. APARK IT Solutions will review your requirements and get back to you.',
+                txt('seo.contact-us-start-a-project'),
+                txt('seo.tell-us-about-your-software-website'),
                 ['breadcrumbs' => ['Contact' => null]]
             )->schema(Seo::localBusiness() ?? []),
             'services' => Content::services(),
@@ -107,9 +109,9 @@ class ContactController extends Controller
 
             return response()->json([
                 'status' => $status,
-                'title' => $status === 'sent' ? $this->sentTitle : 'Sorry, we could not send your message.',
+                'title' => $status === 'sent' ? txt($this->sentTitle) : 'Sorry, we could not send your message.',
                 'message' => $status === 'sent'
-                    ? $this->sentMessage
+                    ? txt($this->sentMessage)
                     : 'Please try again in a few minutes'.($email ? ' or email us at '.$email : '').'.',
                 'redirect' => $status === 'sent' ? route('thank-you') : null,
                 'captcha' => ['question' => $captcha['question'], 'token' => $captcha['token']],
@@ -142,6 +144,17 @@ class ContactController extends Controller
     {
         if (! config('site.contact.store_submissions')) {
             return;
+        }
+
+        // With the admin panel on, enquiries go to its inbox; the file is the fallback if the database fails.
+        if (Cms::enabled()) {
+            try {
+                Enquiry::record($data + ['ip' => $request->ip()]);
+
+                return;
+            } catch (Throwable $e) {
+                report($e);
+            }
         }
 
         try {

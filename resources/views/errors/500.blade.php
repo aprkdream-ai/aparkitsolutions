@@ -1,1 +1,1 @@
-@include('errors.layout', ['code' => 500, 'title' => 'Something went wrong', 'text' => 'An unexpected error occurred on our side. Please try again shortly.'])
+@include('errors.layout', ['code' => 500, 'title' => txt('errors.something-went-wrong'), 'text' => txt('errors.an-unexpected-error-occurred-on-our')])

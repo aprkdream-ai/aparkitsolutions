@@ -5,6 +5,6 @@
     <p>{{ $post['description'] }}</p>
     <div class="post-meta">
         <span><x-icon name="calendar" /><time datetime="{{ $post['date'] }}">{{ \Illuminate\Support\Carbon::parse($post['date'])->format('M j, Y') }}</time></span>
-        <span><x-icon name="clock" />{{ $post['reading_time'] }} min read</span>
+        <span><x-icon name="clock" />{{ $post['reading_time'] }} {{ txt('blog.min-read') }}</span>
     </div>
 </article>

@@ -11,8 +11,8 @@ class ServiceController extends Controller
     {
         return view('services.index', [
             'seo' => Seo::make(
-                'Software, Server & DevOps Services',
-                'Custom software, SaaS, ERP/CRM, and AI development, plus VPS management, server migration, DevOps, deployment, and monthly maintenance.',
+                txt('seo.software-server-devops-services'),
+                txt('seo.custom-software-saas-erp-crm-and'),
                 ['breadcrumbs' => ['Services' => null]]
             ),
             'services' => Content::services(),
@@ -30,7 +30,9 @@ class ServiceController extends Controller
     /** Services that live at the site root, e.g. /server-management. */
     public function landing(string $slug)
     {
-        return $this->page(Content::find('services', $slug) ?? abort(404));
+        $service = Content::find('services', $slug) ?? abort(404);
+
+        return empty($service['root']) ? redirect(service_url($service), 301) : $this->page($service);
     }
 
     protected function page(array $service)

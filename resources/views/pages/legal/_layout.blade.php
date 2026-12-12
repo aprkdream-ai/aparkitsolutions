@@ -9,7 +9,7 @@
         @unless (config('site.legal_reviewed'))
             <p class="notice notice--draft"><x-icon name="alert" /> Template pending business and legal review. This page is excluded from search indexing until LEGAL_REVIEWED=true.</p>
         @endunless
-        <div class="prose">@yield('legal')</div>
+        <div class="prose">@if ($custom = config('site.legal.'.$page)){!! \Illuminate\Support\Str::markdown($custom, ['html_input' => 'strip', 'allow_unsafe_links' => false]) !!}@else @yield('legal') @endif</div>
     </div>
 </section>
 @endsection

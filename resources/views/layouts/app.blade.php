@@ -22,11 +22,11 @@
     <script src="{{ asset_v('assets/js/app.js') }}" defer></script>
     @if ((config('site.analytics.ga4') || config('site.analytics.ads_id')) && config('site.indexable'))
         <script src="{{ asset_v('assets/js/analytics.js') }}" data-ga4="{{ config('site.analytics.ga4') }}" data-ads="{{ config('site.analytics.ads_id') }}" data-ads-lead="{{ config('site.analytics.ads_lead_label') }}"
-            @if (config('site.analytics.require_consent')) data-consent="{{ route('legal.cookies') }}" @endif defer></script>
+            @if (config('site.analytics.require_consent')) data-consent="{{ route('legal.cookies') }}" data-consent-text="{{ txt('common.we-would-like-to-use-analytics') }}" data-consent-labels="{{ txt('common.accept') }}|{{ txt('common.decline') }}|{{ txt('common.cookie-policy') }}" @endif defer></script>
     @endif
 </head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{{ txt('common.skip-to-content') }}</a>
     @include('partials.header')
 
     <main id="main" tabindex="-1">
@@ -35,9 +35,9 @@
 
     @include('partials.footer')
 
-    @if ($wa = whatsapp_url('Hello APARK IT Solutions, I would like to discuss a project.'))
+    @if ($wa = whatsapp_url(txt('common.hello-apark-it-solutions-i-would')))
         <a class="wa-float" href="{{ $wa }}" target="_blank" rel="noopener">
-            <x-icon name="whatsapp" /><span class="visually-hidden">Chat with APARK IT Solutions on WhatsApp</span>
+            <x-icon name="whatsapp" /><span class="visually-hidden">{{ txt('common.chat-with-apark-it-solutions-on') }}</span>
         </a>
     @endif
 </body>

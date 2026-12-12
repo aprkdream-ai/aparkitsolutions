@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
 @section('content')
-<x-page-hero :seo="$seo" eyebrow="Solutions" title="Business challenges we solve with software"
-    lead="Most projects start with something in the business that is not working. Here is how we approach the problems we are asked about most often.">
+<x-page-hero :seo="$seo" :eyebrow="txt('solutions.solutions')" :title="txt('solutions.business-challenges-we-solve-with-software')"
+    :lead="txt('solutions.most-projects-start-with-something-in')">
     <div class="btn-row">
-        <a class="btn btn--light" href="{{ route('project-brief') }}">Discuss Your Project <x-icon name="arrow-right" class="icon-arrow" /></a>
-        <a class="btn btn--ghost-light" href="{{ route('industries.index') }}">Browse by industry</a>
+        <a class="btn btn--light" href="{{ route('project-brief') }}">{{ txt('solutions.discuss-your-project') }} <x-icon name="arrow-right" class="icon-arrow" /></a>
+        <a class="btn btn--ghost-light" href="{{ route('industries.index') }}">{{ txt('solutions.browse-by-industry') }}</a>
     </div>
 </x-page-hero>
 
@@ -20,11 +20,11 @@
                     <h2>{{ $s['title'] }}</h2>
                 </div>
                 <dl class="case-facts">
-                    <div><dt>The problem</dt><dd>{{ $s['problem'] }}</dd></div>
-                    <div><dt>How we approach it</dt><dd>{{ $s['approach'] }}</dd></div>
+                    <div><dt>{{ txt('solutions.the-problem') }}</dt><dd>{{ $s['problem'] }}</dd></div>
+                    <div><dt>{{ txt('solutions.how-we-approach-it') }}</dt><dd>{{ $s['approach'] }}</dd></div>
                 </dl>
                 <div class="solution-links">
-                    <p class="glass-label">Relevant services</p>
+                    <p class="glass-label">{{ txt('solutions.relevant-services') }}</p>
                     <ul class="aside-links">
                         @foreach ($s['services'] as $service)
                             @if (in_array('s:'.$service['slug'], $linked))
@@ -36,7 +36,7 @@
                         @endforeach
                     </ul>
                     @if ($s['projects']->isNotEmpty())
-                        <p class="glass-label">Related work</p>
+                        <p class="glass-label">{{ txt('solutions.related-work') }}</p>
                         <ul class="aside-links">
                             @foreach ($s['projects'] as $project)
                                 @if (in_array('p:'.$project['slug'], $linked))
@@ -57,12 +57,12 @@
 <section class="section section--off">
     <div class="container">
         <div class="section-head center">
-            <p class="eyebrow">Development approach</p>
-            <h2>How we turn a problem into working software</h2>
+            <p class="eyebrow">{{ txt('solutions.development-approach') }}</p>
+            <h2>{{ txt('solutions.how-we-turn-a-problem-into') }}</h2>
         </div>
         @include('partials.process')
     </div>
 </section>
 
-<x-cta title="Facing a different challenge?" text="Describe what is not working. We will tell you honestly whether software is the right answer, and what we would do first." />
+<x-cta :title="txt('solutions.facing-a-different-challenge')" :text="txt('solutions.describe-what-is-not-working-we')" />
 @endsection

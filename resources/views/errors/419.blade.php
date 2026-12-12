@@ -1,1 +1,1 @@
-@include('errors.layout', ['code' => 419, 'title' => 'Session expired', 'text' => 'Your session expired for security reasons. Please go back, refresh the page, and try again.'])
+@include('errors.layout', ['code' => 419, 'title' => txt('errors.session-expired'), 'text' => txt('errors.your-session-expired-for-security-reasons')])

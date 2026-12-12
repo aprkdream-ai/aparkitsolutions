@@ -16,7 +16,7 @@ class SecurityHeaders
         $h->set('X-Content-Type-Options', 'nosniff');
         $h->set('X-Frame-Options', 'SAMEORIGIN');
         $h->set('Referrer-Policy', 'strict-origin-when-cross-origin');
-        $h->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), interest-cohort=()');
+        $h->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
         $ads = (bool) config('site.analytics.ads_id');
         $ga = config('site.analytics.ga4') || $ads ? ' https://www.googletagmanager.com' : '';
         $gaConnect = $ga ? ' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com' : '';

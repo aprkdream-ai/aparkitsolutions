@@ -1,1 +1,1 @@
-@include('errors.layout', ['code' => 503, 'title' => 'Back shortly', 'text' => 'We are performing scheduled maintenance. Please check back in a few minutes.'])
+@include('errors.layout', ['code' => 503, 'title' => txt('errors.back-shortly'), 'text' => txt('errors.we-are-performing-scheduled-maintenance-please')])

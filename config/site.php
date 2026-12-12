@@ -28,11 +28,16 @@ return [
     // Comma-separated proxy IPs, or "*", only when behind a known proxy/CDN (e.g. Cloudflare).
     'trusted_proxies' => env('TRUSTED_PROXIES'),
 
+    // Read content from the database and enable /admin. Off: the files in content/ are used.
+    'content_database' => (bool) env('CONTENT_DATABASE', false),
+
     // Show content marked 'draft' => true (sample entries). Use for local review only.
     'show_drafts' => (bool) env('CONTENT_SHOW_DRAFTS', false),
 
     // Set true once the business has reviewed the legal pages (removes the notice and allows indexing).
     'legal_reviewed' => (bool) env('LEGAL_REVIEWED', false),
+    // Markdown that replaces a built-in legal page (edited in /admin)
+    'legal' => ['privacy' => null, 'terms' => null, 'cookies' => null],
     'legal_updated' => env('LEGAL_UPDATED', '2026-10-19'),
 
     'contact' => [
@@ -140,12 +145,12 @@ return [
     'footer_services' => ['custom-software-development', 'saas-product-development', 'erp-crm-solutions', 'ai-integration-automation', 'server-management', 'devops-services'],
 
     'nav' => [
-        ['label' => 'Services', 'route' => 'services.index'],
+        ['label' => 'Services', 'route' => 'services.index', 'footer' => ''],
         ['label' => 'Solutions', 'route' => 'solutions', 'footer' => 'Business Challenges We Solve'],
-        ['label' => 'Industries', 'route' => 'industries.index', 'requires' => 'industries', 'footer' => 'Industries We Serve'],
-        ['label' => 'Portfolio', 'route' => 'portfolio.index', 'requires' => 'projects', 'footer' => 'Our Work'],
+        ['label' => 'Industries', 'route' => 'industries.index', 'footer' => 'Industries We Serve'],
+        ['label' => 'Portfolio', 'route' => 'portfolio.index', 'footer' => 'Our Work'],
         ['label' => 'Insights', 'route' => 'blog.index', 'footer' => 'Articles & Insights'],
-        ['label' => 'About', 'route' => 'about'],
-        ['label' => 'Contact', 'route' => 'contact'],
+        ['label' => 'About', 'route' => 'about', 'footer' => ''],
+        ['label' => 'Contact', 'route' => 'contact', 'footer' => ''],
     ],
 ];

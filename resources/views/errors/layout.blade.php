@@ -7,9 +7,9 @@
         <h1>{{ $title }}</h1>
         <p class="lead">{{ $text }}</p>
         <div class="btn-row">
-            <a class="btn btn--primary" href="{{ url('/') }}">Back to home</a>
-            <a class="btn btn--outline" href="{{ url('/services') }}">Our services</a>
-            <a class="btn btn--outline" href="{{ url('/contact') }}">Contact us</a>
+            <a class="btn btn--primary" href="{{ url('/') }}">{{ txt('errors.back-to-home') }}</a>
+            <a class="btn btn--outline" href="{{ url('/services') }}">{{ txt('errors.our-services') }}</a>
+            <a class="btn btn--outline" href="{{ url('/contact') }}">{{ txt('errors.contact-us') }}</a>
         </div>
     </div>
 </section>

@@ -5,12 +5,12 @@
 <section class="hero">
     <div class="container hero-grid">
         <div>
-            <p class="hero-kicker">Custom software development, cloud &amp; server management</p>
-            <h1>Build, Deploy &amp; Manage Your Digital Infrastructure.</h1>
-            <p class="lead">APARK IT Solutions helps startups and businesses build powerful software applications, deploy reliable server infrastructure, and automate operations through modern technology.</p>
+            <p class="hero-kicker">{{ txt('home.custom-software-development-cloud-server-management') }}</p>
+            <h1>{{ txt('home.build-deploy-manage-your-digital-infrastructure') }}</h1>
+            <p class="lead">{{ txt('home.apark-it-solutions-helps-startups-and') }}</p>
             <div class="btn-row">
-                <a class="btn btn--light" href="{{ route('project-brief') }}">Discuss Your Project <x-icon name="arrow-right" class="icon-arrow" /></a>
-                <a class="btn btn--ghost-light" href="{{ route('services.index') }}">Explore Our Services</a>
+                <a class="btn btn--light" href="{{ route('project-brief') }}">{{ txt('home.discuss-your-project') }} <x-icon name="arrow-right" class="icon-arrow" /></a>
+                <a class="btn btn--ghost-light" href="{{ route('services.index') }}">{{ txt('home.explore-our-services') }}</a>
             </div>
         </div>
         <div class="hero-visual">@include('partials.hero-art')</div>
@@ -18,14 +18,14 @@
 </section>
 
 {{-- Company overview: verified figures only, all derived from content files --}}
-<section class="trust" aria-label="Company overview">
+<section class="trust" aria-label="{{ txt('home.company-overview') }}">
     <div class="container trust-grid">
-        <p class="trust-text">APARK IT Solutions is a software development and IT infrastructure company in India. We build your software, deploy it on the right servers, and manage the digital systems your business runs on.</p>
+        <p class="trust-text">{{ txt('home.apark-it-solutions-is-a-software') }}</p>
         <dl class="trust-stats">
-            <div><dt>Projects delivered</dt><dd>{{ $projectCount }}</dd></div>
-            <div><dt>Industries served</dt><dd>{{ $industries->count() }}</dd></div>
-            <div><dt>Technologies in our stack</dt><dd>{{ collect($tech)->flatten()->count() }}</dd></div>
-            <div><dt>Founded</dt><dd>2024</dd></div>
+            <div><dt>{{ txt('home.projects-delivered') }}</dt><dd>{{ $projectCount }}</dd></div>
+            <div><dt>{{ txt('home.industries-served') }}</dt><dd>{{ $industries->count() }}</dd></div>
+            <div><dt>{{ txt('home.technologies-in-our-stack') }}</dt><dd>{{ collect($tech)->flatten()->count() }}</dd></div>
+            <div><dt>{{ txt('home.founded') }}</dt><dd>2024</dd></div>
         </dl>
     </div>
 </section>
@@ -35,16 +35,16 @@
     <div class="container">
         <div class="section-head section-head--row">
             <div>
-                <p class="eyebrow">What we do</p>
-                <h2>Custom software development, deployment &amp; server management</h2>
-                <p class="lead">One team to build your software, deploy it on the right infrastructure, and manage it once your business depends on it.</p>
+                <p class="eyebrow">{{ txt('home.what-we-do') }}</p>
+                <h2>{{ txt('home.custom-software-development-deployment-server-management') }}</h2>
+                <p class="lead">{{ txt('home.one-team-to-build-your-software') }}</p>
             </div>
-            <a class="btn btn--outline" href="{{ route('services.index') }}">View all services <x-icon name="arrow-right" class="icon-arrow" /></a>
+            <a class="btn btn--outline" href="{{ route('services.index') }}">{{ txt('home.view-all-services') }} <x-icon name="arrow-right" class="icon-arrow" /></a>
         </div>
         <div class="outcomes">
-            @foreach (['Build' => 'Software, SaaS, ERP, CRM, mobile applications, and AI.', 'Deploy' => 'VPS, cloud, migration, and DevOps.', 'Manage' => 'Maintenance, monitoring, and technical support.'] as $stage => $text)
+            @foreach (['Build' => txt('home.software-saas-erp-crm-mobile-applications'), 'Deploy' => txt('home.vps-cloud-migration-and-devops'), 'Manage' => txt('home.maintenance-monitoring-and-technical-support')] as $stage => $text)
                 <div class="outcome">
-                    <p class="outcome-title">{{ $stage }}</p>
+                    <p class="outcome-title">{{ ['Build' => txt('home.build'), 'Deploy' => txt('home.deploy'), 'Manage' => txt('home.manage')][$stage] }}</p>
                     <p class="outcome-text">{{ $text }}</p>
                     @foreach ($serviceGroups->where('stage', $stage) as $group)
                         <div class="service-group">
@@ -67,11 +67,11 @@
     <div class="container">
         <div class="section-head section-head--row">
             <div>
-                <p class="eyebrow">Business challenges we solve</p>
-                <h2>Start with the problem, not the technology</h2>
-                <p class="lead">Most software projects begin with something in the business that is not working. These are the problems we are asked to solve most often.</p>
+                <p class="eyebrow">{{ txt('home.business-challenges-we-solve') }}</p>
+                <h2>{{ txt('home.start-with-the-problem-not-the') }}</h2>
+                <p class="lead">{{ txt('home.most-software-projects-begin-with-something') }}</p>
             </div>
-            <a class="btn btn--outline" href="{{ route('solutions') }}">See how we solve them <x-icon name="arrow-right" class="icon-arrow" /></a>
+            <a class="btn btn--outline" href="{{ route('solutions') }}">{{ txt('home.see-how-we-solve-them') }} <x-icon name="arrow-right" class="icon-arrow" /></a>
         </div>
         <ul class="challenges">
             @foreach ($solutions as $s)
@@ -92,20 +92,20 @@
 <section class="section">
     <div class="container split">
         <div>
-            <p class="eyebrow">Server, cloud &amp; DevOps</p>
-            <h2>Your server, looked after by people who understand the application</h2>
-            <p class="lead">We set up, migrate, and maintain Linux VPS and cloud servers, and deploy Laravel, Node.js, and Python applications on them.</p>
+            <p class="eyebrow">{{ txt('home.server-cloud-devops') }}</p>
+            <h2>{{ txt('home.your-server-looked-after-by-people') }}</h2>
+            <p class="lead">{{ txt('home.we-set-up-migrate-and-maintain') }}</p>
             <ul class="check-list mt-lg">
-                <li><x-icon name="check-circle" /><span><strong>Set up:</strong> Nginx or Apache, Plesk, databases, SSL, and DNS</span></li>
-                <li><x-icon name="check-circle" /><span><strong>Move:</strong> shared hosting to VPS, with a tested copy and a way back</span></li>
-                <li><x-icon name="check-circle" /><span><strong>Release:</strong> Docker, PM2, and GitHub-based deployment</span></li>
-                <li><x-icon name="check-circle" /><span><strong>Maintain:</strong> updates, backups, and monitoring on a monthly plan</span></li>
+                <li><x-icon name="check-circle" /><span>{{ txt_html('home.set-up-nginx-or-apache-plesk') }}</span></li>
+                <li><x-icon name="check-circle" /><span>{{ txt_html('home.move-shared-hosting-to-vps-with') }}</span></li>
+                <li><x-icon name="check-circle" /><span>{{ txt_html('home.release-docker-pm2-and-github-based') }}</span></li>
+                <li><x-icon name="check-circle" /><span>{{ txt_html('home.maintain-updates-backups-and-monitoring-on') }}</span></li>
             </ul>
             <div class="btn-row mt-lg">
-                <a class="btn btn--primary" href="{{ route('server-enquiry') }}">Get Server Help <x-icon name="arrow-right" class="icon-arrow" /></a>
-                <a class="btn btn--outline" href="{{ route('landing.server-maintenance') }}">See maintenance plans</a>
+                <a class="btn btn--primary" href="{{ route('server-enquiry') }}">{{ txt('home.get-server-help') }} <x-icon name="arrow-right" class="icon-arrow" /></a>
+                <a class="btn btn--outline" href="{{ service_link('server-maintenance') }}">{{ txt('home.see-maintenance-plans') }}</a>
             </div>
-            <p class="field-hint mt-lg">Hosting charges are paid directly to your provider.</p>
+            <p class="field-hint mt-lg">{{ txt('home.hosting-charges-are-paid-directly-to') }}</p>
         </div>
         <div class="infra-visual">@include('partials.infra-art')</div>
     </div>
@@ -115,13 +115,13 @@
 <section class="section section--mint">
     <div class="container split split--top">
         <div>
-            <p class="eyebrow">AI &amp; automation</p>
-            <h2>AI where it removes real work</h2>
-            <p class="lead">Chatbots, document processing, and workflow automation connected to the systems you already use.</p>
-            <a class="link-arrow" href="{{ route('services.show', 'ai-integration-automation') }}">Explore AI and automation <x-icon name="arrow-right" /></a>
+            <p class="eyebrow">{{ txt('home.ai-automation') }}</p>
+            <h2>{{ txt('home.ai-where-it-removes-real-work') }}</h2>
+            <p class="lead">{{ txt('home.chatbots-document-processing-and-workflow-automation') }}</p>
+            <a class="link-arrow" href="{{ service_link('ai-integration-automation') }}">{{ txt('home.explore-ai-and-automation') }} <x-icon name="arrow-right" /></a>
         </div>
         <ul class="check-list check-list--2">
-            @foreach (['Chatbots that answer from your own content', 'OCR and data extraction from documents', 'OpenAI and OpenRouter integrations', 'Local models with Ollama for private data', 'Voice assistant integrations', 'Approvals and follow-ups with n8n'] as $item)
+            @foreach ([txt('home.chatbots-that-answer-from-your-own'), txt('home.ocr-and-data-extraction-from-documents'), txt('home.openai-and-openrouter-integrations'), txt('home.local-models-with-ollama-for-private'), txt('home.voice-assistant-integrations'), txt('home.approvals-and-follow-ups-with-n8n')] as $item)
                 <li><x-icon name="check-circle" /><span>{{ $item }}</span></li>
             @endforeach
         </ul>
@@ -134,11 +134,11 @@
     <div class="container">
         <div class="section-head section-head--row">
             <div>
-                <p class="eyebrow">Featured case studies</p>
-                <h2>Software development projects we have delivered</h2>
-                <p class="lead">A selection from {{ $projectCount }} delivered projects, from AI-powered SaaS to accounting and healthcare platforms.</p>
+                <p class="eyebrow">{{ txt('home.featured-case-studies') }}</p>
+                <h2>{{ txt('home.software-development-projects-we-have-delivered') }}</h2>
+                <p class="lead">{{ txt('home.a-selection-from') }} {{ $projectCount }} {{ txt('home.delivered-projects-from-ai-powered-saas') }}</p>
             </div>
-            <a class="btn btn--outline" href="{{ route('portfolio.index') }}">View portfolio <x-icon name="arrow-right" class="icon-arrow" /></a>
+            <a class="btn btn--outline" href="{{ route('portfolio.index') }}">{{ txt('home.view-portfolio') }} <x-icon name="arrow-right" class="icon-arrow" /></a>
         </div>
         <div class="cases">
             @foreach ($spotlight as $project)
@@ -146,25 +146,24 @@
                     <div class="case-media">
                         @if ($project['image'])
                             @php($thumb = preg_replace('/\.webp$/', '-640.webp', $project['image']))
-                            <img src="{{ asset($thumb) }}" srcset="{{ asset($thumb) }} 640w, {{ asset($project['image']) }} 1280w" sizes="(min-width: 992px) 620px, 100vw"
-                                 alt="{{ $project['image_alt'] }}" width="640" height="400" loading="lazy" decoding="async">
+                            <img src="{{ asset($thumb) }}" srcset="{{ asset($thumb) }} 640w, {{ asset($project['image']) }} 1280w" sizes="(min-width: 992px) 620px, 100vw" alt="{{ $project['image_alt'] }}" width="640" height="400" loading="lazy" decoding="async">
                         @endif
                     </div>
                     <div class="case-body">
                         <span class="badge">{{ $project['category'] }}</span>
                         <h3><a href="{{ route('portfolio.show', $project['slug']) }}">{{ $project['title'] }}</a></h3>
                         <dl class="case-facts">
-                            <div><dt>The challenge</dt><dd>{{ $project['challenge'] }}</dd></div>
-                            <div><dt>Our solution</dt><dd>{{ $project['solution'] }}</dd></div>
+                            <div><dt>{{ txt('home.the-challenge') }}</dt><dd>{{ $project['challenge'] }}</dd></div>
+                            <div><dt>{{ txt('home.our-solution') }}</dt><dd>{{ $project['solution'] }}</dd></div>
                         </dl>
                         <ul class="chips">@foreach (array_slice($project['tech'], 0, 5) as $t)<li class="chip">{{ $t }}</li>@endforeach</ul>
-                        <a class="link-arrow" href="{{ route('portfolio.show', $project['slug']) }}">Read the {{ $project['title'] }} case study <x-icon name="arrow-right" /></a>
+                        <a class="link-arrow" href="{{ route('portfolio.show', $project['slug']) }}">{{ txt('home.read-the') }} {{ $project['title'] }} {{ txt('home.case-study') }} <x-icon name="arrow-right" /></a>
                     </div>
                 </article>
             @endforeach
         </div>
         @if ($moreWork->isNotEmpty())
-            <p class="more-work"><span>More of our work:</span>
+            <p class="more-work"><span>{{ txt('home.more-of-our-work') }}</span>
                 @foreach ($moreWork as $p)<a href="{{ route('portfolio.show', $p['slug']) }}">{{ $p['title'] }}</a>@endforeach
             </p>
         @endif
@@ -177,9 +176,9 @@
 <section class="section section--off">
     <div class="container">
         <div class="section-head center">
-            <p class="eyebrow">Industry solutions</p>
-            <h2>Solutions shaped by industry context</h2>
-            <p class="lead">Different sectors face different constraints. We adapt our approach to the realities of yours.</p>
+            <p class="eyebrow">{{ txt('home.industry-solutions') }}</p>
+            <h2>{{ txt('home.solutions-shaped-by-industry-context') }}</h2>
+            <p class="lead">{{ txt('home.different-sectors-face-different-constraints-we') }}</p>
         </div>
         @php($perIndustry = \App\Support\Content::projects()->countBy('industry'))
         <div class="grid grid-industries">
@@ -195,9 +194,9 @@
 <section class="section">
     <div class="container">
         <div class="section-head center">
-            <p class="eyebrow">Development approach</p>
-            <h2>Discovery first, code second</h2>
-            <p class="lead">Software fails more often from unclear requirements than from bad code. Each project moves through six stages, with your feedback built in.</p>
+            <p class="eyebrow">{{ txt('home.development-approach') }}</p>
+            <h2>{{ txt('home.discovery-first-code-second') }}</h2>
+            <p class="lead">{{ txt('home.software-fails-more-often-from-unclear') }}</p>
         </div>
         @include('partials.process')
     </div>
@@ -207,9 +206,9 @@
 <section class="section section--off">
     <div class="container">
         <div class="section-head center">
-            <p class="eyebrow">Technology capabilities</p>
-            <h2>Modern, proven technology stack</h2>
-            <p class="lead">We choose tools for reliability, security, and long-term maintainability, matched to each project’s needs.</p>
+            <p class="eyebrow">{{ txt('home.technology-capabilities') }}</p>
+            <h2>{{ txt('home.modern-proven-technology-stack') }}</h2>
+            <p class="lead">{{ txt('home.we-choose-tools-for-reliability-security') }}</p>
         </div>
         @include('partials.tech', ['tech' => $tech])
     </div>
@@ -219,21 +218,21 @@
 <section class="section section--navy">
     <div class="container split split--top">
         <div>
-            <p class="eyebrow">Why APARK</p>
-            <h2>A software partner focused on business outcomes</h2>
-            <p class="lead">Writing code is only part of the job. We take time to understand your business, recommend what is genuinely useful, and stay accountable after launch.</p>
-            <a class="btn btn--light" href="{{ route('about') }}">About our team <x-icon name="arrow-right" class="icon-arrow" /></a>
+            <p class="eyebrow">{{ txt('home.why-apark') }}</p>
+            <h2>{{ txt('home.a-software-partner-focused-on-business') }}</h2>
+            <p class="lead">{{ txt('home.writing-code-is-only-part-of') }}</p>
+            <a class="btn btn--light" href="{{ route('about') }}">{{ txt('home.about-our-team') }} <x-icon name="arrow-right" class="icon-arrow" /></a>
         </div>
         <ul class="why-list">
             @foreach ([
-                ['Business-first development', 'Every recommendation ties back to your goals, budget, and users.'],
-                ['Custom-built solutions', 'Software shaped around your workflows, and you own the code.'],
-                ['Scalable architecture', 'Designed so new users, features, and integrations do not mean starting over.'],
-                ['Transparent process', 'Clear scope, regular demos on staging, and honest timelines.'],
-                ['Practical AI adoption', 'AI where it adds real value, with people reviewing what needs judgement.'],
-                ['Development and servers together', 'The team that writes the software can also deploy it and look after the server.'],
-                ['Integration with existing systems', 'We extend what you already have and work alongside your team.'],
-                ['Long-term technical support', 'Maintenance, monitoring, and improvements as your business changes.'],
+                [txt('home.business-first-development'), txt('home.every-recommendation-ties-back-to-your')],
+                [txt('home.custom-built-solutions'), txt('home.software-shaped-around-your-workflows-and')],
+                [txt('home.scalable-architecture'), txt('home.designed-so-new-users-features-and')],
+                [txt('home.transparent-process'), txt('home.clear-scope-regular-demos-on-staging')],
+                [txt('home.practical-ai-adoption'), txt('home.ai-where-it-adds-real-value')],
+                [txt('home.development-and-servers-together'), txt('home.the-team-that-writes-the-software')],
+                [txt('home.integration-with-existing-systems'), txt('home.we-extend-what-you-already-have')],
+                [txt('home.long-term-technical-support'), txt('home.maintenance-monitoring-and-improvements-as-your')],
             ] as [$title, $text])
                 <li><x-icon name="check-circle" /><div><p class="why-title">{{ $title }}</p><p>{{ $text }}</p></div></li>
             @endforeach
@@ -246,8 +245,8 @@
 <section class="section section--off">
     <div class="container">
         <div class="section-head center">
-            <p class="eyebrow">Client feedback</p>
-            <h2>What our clients say</h2>
+            <p class="eyebrow">{{ txt('home.client-feedback') }}</p>
+            <h2>{{ txt('home.what-our-clients-say') }}</h2>
         </div>
         <div class="grid grid-3">
             @foreach ($testimonials as $t)
@@ -267,10 +266,10 @@
     <div class="container">
         <div class="section-head section-head--row">
             <div>
-                <p class="eyebrow">Insights</p>
-                <h2>Practical guidance from our team</h2>
+                <p class="eyebrow">{{ txt('home.insights') }}</p>
+                <h2>{{ txt('home.practical-guidance-from-our-team') }}</h2>
             </div>
-            <a class="btn btn--outline" href="{{ route('blog.index') }}">All articles <x-icon name="arrow-right" class="icon-arrow" /></a>
+            <a class="btn btn--outline" href="{{ route('blog.index') }}">{{ txt('home.all-articles') }} <x-icon name="arrow-right" class="icon-arrow" /></a>
         </div>
         <div class="grid grid-3">
             @foreach ($posts as $post)
@@ -285,10 +284,10 @@
 <section class="section">
     <div class="container split split--top">
         <div>
-            <p class="eyebrow">FAQ</p>
-            <h2>Frequently asked questions</h2>
-            <p class="lead">Answers to common questions about working with us. Can’t find what you are looking for?</p>
-            <a class="link-arrow" href="{{ route('contact') }}">Ask us directly <x-icon name="arrow-right" /></a>
+            <p class="eyebrow">{{ txt('home.faq') }}</p>
+            <h2>{{ txt('home.frequently-asked-questions') }}</h2>
+            <p class="lead">{{ txt('home.answers-to-common-questions-about-working') }}</p>
+            <a class="link-arrow" href="{{ route('contact') }}">{{ txt('home.ask-us-directly') }} <x-icon name="arrow-right" /></a>
         </div>
         <x-faq :items="$faqs" />
     </div>

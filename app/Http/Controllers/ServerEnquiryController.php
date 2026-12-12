@@ -13,9 +13,9 @@ use Illuminate\Support\Facades\Log;
 /** Server and hosting enquiries. Reuses the contact form's spam checks, backup, and email delivery. */
 class ServerEnquiryController extends ContactController
 {
-    protected string $sentTitle = 'Thank you, your server enquiry has been received.';
+    protected string $sentTitle = 'server-enquiry.thank-you-your-server-enquiry-has';
 
-    protected string $sentMessage = 'We will review the details and reply with questions or next steps.';
+    protected string $sentMessage = 'server-enquiry.we-will-review-the-details-and';
 
     public function show(Request $request)
     {
@@ -24,8 +24,8 @@ class ServerEnquiryController extends ContactController
 
         return view('pages.server-enquiry', [
             'seo' => Seo::make(
-                'Server & Hosting Enquiry',
-                'Tell us about your VPS, cloud server, migration, or deployment. APARK IT Solutions will review your setup and reply with questions or next steps.',
+                txt('seo.server-hosting-enquiry'),
+                txt('seo.tell-us-about-your-vps-cloud'),
                 ['breadcrumbs' => ['Server Enquiry' => null]]
             ),
             'services' => $services,

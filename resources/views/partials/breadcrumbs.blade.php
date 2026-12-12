@@ -1,5 +1,5 @@
 @if (! empty($seo->breadcrumbs))
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <nav class="breadcrumbs" aria-label="{{ txt('common.breadcrumb') }}">
         <ol>
             @foreach ($seo->breadcrumbs as $label => $url)
                 <li>

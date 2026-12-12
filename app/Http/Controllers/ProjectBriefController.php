@@ -14,9 +14,9 @@ use Illuminate\Support\Str;
 /** Guided project enquiry. Reuses the contact form's spam checks, backup, and email delivery. */
 class ProjectBriefController extends ContactController
 {
-    protected string $sentTitle = 'Thank you, your project brief has been received.';
+    protected string $sentTitle = 'project-brief.thank-you-your-project-brief-has';
 
-    protected string $sentMessage = 'We will review it and reply with questions or suggested next steps.';
+    protected string $sentMessage = 'project-brief.we-will-review-it-and-reply';
 
     public function show(Request $request)
     {
@@ -26,8 +26,8 @@ class ProjectBriefController extends ContactController
 
         return view('pages.project-brief', [
             'seo' => Seo::make(
-                'Discuss Your Project — Project Brief',
-                'Share your business challenge, required solution, and integrations in three short steps. APARK IT Solutions will review your brief and suggest next steps.',
+                txt('seo.discuss-your-project-project-brief'),
+                txt('seo.share-your-business-challenge-required-solution'),
                 ['breadcrumbs' => ['Project Brief' => null]]
             ),
             'projectTypes' => $types,

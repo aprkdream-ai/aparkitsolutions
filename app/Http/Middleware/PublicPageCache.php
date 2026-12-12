@@ -17,7 +17,7 @@ class PublicPageCache
         $response = $next($request);
 
         if ($request->isMethodCacheable() && $response->getStatusCode() === 200 && ! $response->headers->getCookies()) {
-            $response->headers->set('Cache-Control', 'public, max-age=0, s-maxage=600, stale-while-revalidate=60');
+            $response->headers->set('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=60');
         }
 
         return $response;

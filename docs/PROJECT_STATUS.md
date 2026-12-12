@@ -110,3 +110,19 @@ The host rewrites into `/public`, so `/public/*` served an indexable, self-canon
 - Privacy, cookie, and terms pages changed: review them and set `LEGAL_UPDATED` in `.env.production`
 - Server PHP limits: `upload_max_filesize` ≥ 4M and `post_max_size` ≥ 16M
 - Old attachments are not deleted automatically; clear them in line with the privacy policy
+
+## Admin panel (2026-12-12, NOT deployed)
+- `/admin`: services, portfolio, blog, industries, solutions, country pages, service groups, FAQs, team, testimonials, tech stack, texts of the fixed pages, SEO titles, contact details, socials, tracking IDs, legal pages
+- Off until `CONTENT_DATABASE=true`; setup in `DEPLOYMENT.md` §3b. No extra packages
+- If the database fails while the cache is empty, the public site falls back to the files in `content/`
+- CDN cache for public pages lowered from 600 to 60 seconds so edits appear quickly
+- Also editable: menu, footer services, dropdown options, form labels, buttons, diagrams, error pages, auto-reply email, legal pages (shown as Markdown). Text must go through `txt()`, options through `config("site.*")` plus `AdminSchema::settings()`
+- Not in the admin: form validation messages, logo files, and design
+- UI (second pass): responsive sidebar/drawer, dashboard, global search, enquiries inbox (status, notes, reply, attachments, CSV), drag or arrow-key ordering, publish/draft, duplicate, icon picker, Markdown preview, SEO preview, media library, admin accounts
+- With the admin on, enquiries are saved in the `enquiries` table; `submissions.jsonl` is written only if that fails or the admin is off
+- Verified: 112 tests, 1397 assertions (admin tests also run on MySQL); all 111 pages render identically before and after, from files and from the database; sign-in, editing, and publishing tested in Chrome
+
+## MySQL and cleanup (2026-12-12)
+- Local site uses XAMPP MySQL, database `aparkitsolutions`; the old `database/database.sqlite` is only a backup
+- Removed: unused dev packages (faker, pail), empty seeder/factory, `config/services.php`, `.npmrc`, unused logo file and CSS. Admin CSS is now minified too
+- The release zip no longer contains docs, scripts, test leftovers, or logs

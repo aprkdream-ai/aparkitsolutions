@@ -43,10 +43,11 @@
     if (document.querySelector('.consent')) return;
     var box = document.createElement('section'), p = document.createElement('p'), a = document.createElement('a'), row = document.createElement('div');
     box.className = 'consent'; box.setAttribute('aria-label', 'Cookie notice');
-    p.textContent = 'We would like to use analytics cookies to see which pages are useful. ';
-    a.href = policy; a.textContent = 'Cookie Policy'; p.appendChild(a);
+    var labels = (me.getAttribute('data-consent-labels') || 'Accept|Decline|Cookie Policy').split('|');
+    p.textContent = (me.getAttribute('data-consent-text') || '') + ' ';
+    a.href = policy; a.textContent = labels[2]; p.appendChild(a);
     row.className = 'btn-row';
-    [['Accept', 'granted'], ['Decline', 'denied']].forEach(function (c) {
+    [[labels[0], 'granted'], [labels[1], 'denied']].forEach(function (c) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'btn btn--sm btn--outline'; b.textContent = c[0];
       b.addEventListener('click', function () {

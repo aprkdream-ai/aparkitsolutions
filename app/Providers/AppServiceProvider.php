@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Support\Cms;
 use App\Support\Content;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Middleware\TrustProxies;
@@ -20,6 +21,11 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Not while config is being cached: overrides must stay out of the cached file.
+        if (! ($this->app->runningInConsole() && in_array($_SERVER['argv'][1] ?? '', ['config:cache', 'optimize']))) {
+            Cms::applySettings();
+        }
+
         if ($proxies = config('site.trusted_proxies')) {
             TrustProxies::at($proxies === '*' ? '*' : array_map('trim', explode(',', $proxies)));
         }
@@ -30,17 +36,22 @@ class AppServiceProvider extends ServiceProvider
             Limit::perDay(20)->by('day:'.$request->ip()),
         ]);
 
+        RateLimiter::for('admin-login', fn (Request $request) => [
+            Limit::perMinute(5)->by('admin:'.$request->ip()),
+            Limit::perHour(30)->by('admin-email:'.mb_strtolower((string) $request->string('email'))),
+        ]);
+
         Paginator::defaultView('partials.pagination');
 
         // Shared layout data: navigation (hiding sections with no content) and footer services.
         View::composer(['partials.header', 'partials.footer'], function ($view) {
             $available = [
-                'projects' => Content::projects()->isNotEmpty(),
-                'industries' => Content::industries()->isNotEmpty(),
+                'portfolio.index' => Content::projects()->isNotEmpty(),
+                'industries.index' => Content::industries()->isNotEmpty(),
             ];
 
             $view->with([
-                'navItems' => collect(config('site.nav'))->filter(fn ($i) => ! isset($i['requires']) || $available[$i['requires']]),
+                'navItems' => collect(config('site.nav'))->filter(fn ($i) => $available[$i['route']] ?? true),
                 'footerServices' => Content::services(),
             ]);
         });

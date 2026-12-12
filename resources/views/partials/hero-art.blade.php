@@ -1,5 +1,5 @@
 <svg class="hero-art" viewBox="0 0 560 440" width="560" height="440" role="img" aria-labelledby="hero-art-title">
-    <title id="hero-art-title">Diagram of web, mobile, and portal applications connected through one business platform to ERP, CRM, payments, and AI automation</title>
+    <title id="hero-art-title">{{ txt('diagrams.diagram-of-web-mobile-and-portal') }}</title>
     <g fill="none" stroke="#5FD0C3" stroke-opacity=".55" stroke-width="1.5">
         <path d="M150 70 C 195 70, 190 220, 215 220"/>
         <path d="M150 220 H 215"/>
@@ -19,9 +19,9 @@
     </g>
     <rect x="215" y="150" width="130" height="140" rx="16" fill="#0F766E" stroke="#5FD0C3" stroke-opacity=".7"/>
     <g font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">
-        <text x="80" y="75">Web app</text><text x="80" y="225">Mobile app</text><text x="80" y="375">Client portal</text>
-        <text x="480" y="75">ERP</text><text x="480" y="175">CRM</text><text x="480" y="275">Payments</text><text x="480" y="375">AI automation</text>
-        <text x="280" y="212" font-size="16" font-weight="700">Your business</text><text x="280" y="234" font-size="16" font-weight="700">platform</text>
-        <text x="280" y="258" font-size="12" font-weight="500" fill="#CDEDE8">APIs · workflows</text>
+        <text x="80" y="75">{{ txt('diagrams.web-app') }}</text><text x="80" y="225">{{ txt('diagrams.mobile-app') }}</text><text x="80" y="375">{{ txt('diagrams.client-portal') }}</text>
+        <text x="480" y="75">{{ txt('diagrams.erp') }}</text><text x="480" y="175">{{ txt('diagrams.crm') }}</text><text x="480" y="275">{{ txt('diagrams.payments') }}</text><text x="480" y="375">{{ txt('diagrams.ai-automation') }}</text>
+        <text x="280" y="212" font-size="16" font-weight="700">{{ txt('diagrams.your-business') }}</text><text x="280" y="234" font-size="16" font-weight="700">{{ txt('diagrams.platform') }}</text>
+        <text x="280" y="258" font-size="12" font-weight="500" fill="#CDEDE8">{{ txt('diagrams.apis-workflows') }}</text>
     </g>
 </svg>

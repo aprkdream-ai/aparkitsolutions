@@ -14,6 +14,7 @@ class PagesTest extends TestCase
             ['/'], ['/about'], ['/services'], ['/services/custom-software-development'], ['/blog'],
             ['/blog/website-vs-web-application'], ['/blog/category/web-development'], ['/contact'],
             ['/privacy-policy'], ['/terms-and-conditions'], ['/cookie-policy'], ['/portfolio'], ['/solutions'], ['/project-brief'],
+            ['/server-enquiry'], ['/thank-you'], ['/server-management'], ['/white-label-development'], ['/software-development-company-uk'],
         ];
     }
 
@@ -33,7 +34,7 @@ class PagesTest extends TestCase
     {
         $titles = [];
         foreach (Content::services() as $slug => $service) {
-            $html = $this->get("/services/{$slug}")->assertOk()->assertSee($service['title'])->getContent();
+            $html = $this->get(service_url($service))->assertOk()->assertSee($service['title'])->getContent();
             preg_match('/<title>(.*?)<\/title>/', $html, $m);
             $titles[] = $m[1];
             $this->assertStringContainsString('"@type":"Service"', $html);
@@ -53,8 +54,8 @@ class PagesTest extends TestCase
     public function test_home_positioning_and_primary_calls_to_action(): void
     {
         $this->get('/')->assertOk()
-            ->assertSee('We Build Intelligent Software Systems That Power Your Business.')
-            ->assertSee('Explore Our Work')
+            ->assertSee('Build, Deploy & Manage Your Digital Infrastructure.')
+            ->assertSee('Explore Our Services')
             ->assertSee('Have a Business Challenge?')
             ->assertSee('href="'.route('project-brief').'"', false);
     }
@@ -79,17 +80,40 @@ class PagesTest extends TestCase
         $this->assertSame(Content::services()->keys()->sort()->values()->all(), $grouped->sort()->values()->all());
     }
 
-    public function test_draft_services_stay_hidden_until_confirmed(): void
+    public function test_root_level_services_redirect_from_the_services_folder(): void
     {
-        foreach (['legacy-software-modernization', 'dedicated-development-teams'] as $slug) {
-            $this->get("/services/{$slug}")->assertNotFound();
-            $this->get('/sitemap.xml')->assertDontSee($slug);
-            $this->get('/')->assertDontSee(route('services.show', $slug), false);
+        foreach (Content::services()->where('root', true) as $slug => $service) {
+            $this->get("/services/{$slug}")->assertStatus(301)->assertRedirect('/'.$slug);
+            $this->get('/sitemap.xml')->assertSee('<loc>'.url($slug).'</loc>', false);
+            foreach ($service['related'] as $r) {
+                $this->assertNotNull(Content::find('services', $r), "{$slug} relates to unknown service {$r}");
+            }
+            foreach ($service['work']['projects'] as $p) {
+                $this->assertNotNull(Content::find('projects', $p), "{$slug} shows unknown project {$p}");
+            }
         }
+        foreach (['saas-development' => 'saas-product-development', 'erp-crm-development' => 'erp-crm-solutions', 'ai-development' => 'ai-integration-automation'] as $from => $to) {
+            $this->get('/'.$from)->assertStatus(301)->assertRedirect('/services/'.$to);
+        }
+    }
 
-        config(['site.show_drafts' => true, 'site.indexable' => true]);
-        $this->get('/services/legacy-software-modernization')->assertOk()->assertSee('noindex, follow', false);
-        $this->get('/sitemap.xml')->assertDontSee('legacy-software-modernization');
+    public function test_market_pages_are_distinct_and_claim_no_local_office(): void
+    {
+        $intros = [];
+        foreach (Content::list('markets') as $key => $m) {
+            $this->get(route('market', $key))->assertOk()->assertSee($m['h1'])->assertSee('"areaServed"', false);
+            $this->get('/sitemap.xml')->assertSee(route('market', $key), false);
+            $intros[] = $m['intro'][0];
+            foreach ($m['services'] as $s) {
+                $this->assertNotNull(Content::find('services', $s));
+            }
+            foreach ($m['projects'] as $p) {
+                $this->assertNotNull(Content::find('projects', $p));
+            }
+        }
+        $this->assertSame($intros, array_unique($intros));
+        $this->get('/software-development-company-mars')->assertNotFound();
+        $this->get('/thank-you')->assertSee('noindex', false);
     }
 
     public function test_service_pages_link_to_challenges_and_articles(): void

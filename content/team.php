@@ -6,7 +6,7 @@
 */
 
 return [
-    ['name' => 'Anil Prajapati', 'role' => 'Senior Full Stack Developer & Solution Architect', 'photo' => 'assets/img/team/anil-prajapati.webp'],
+    ['name' => 'Anil Prajapati', 'role' => 'Founder & Solution Architect', 'photo' => 'assets/img/team/anil-prajapati.webp'],
     ['name' => 'Rubina Khatoon', 'role' => 'Web Designer', 'photo' => 'assets/img/team/rubina-khatoon.webp'],
     ['name' => 'Mamta Pandey', 'role' => 'Office Executive', 'photo' => null], // live site only has a placeholder avatar
 ];

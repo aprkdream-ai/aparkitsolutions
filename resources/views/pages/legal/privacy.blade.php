@@ -7,11 +7,11 @@
 <p>This Privacy Policy explains how {{ $name }} (“we”, “us”) collects, uses, and protects personal information when you visit this website or contact us.</p>
 
 <h2>Information we collect</h2>
-<p>When you submit our contact form, we collect the details you provide: your name, email address, and message, plus optionally your phone number, company, service of interest, and budget range. If you use our project brief form, we also collect the project type, industry, project requirements, and timeline you choose to share. We also record the date and time of submission and your IP address for security and spam prevention.</p>
+<p>When you submit our contact form, we collect the details you provide: your name, email address, and message, plus optionally your phone number, company, service of interest, and budget range. If you use our project brief form, we also collect the project type, industry, project requirements, and timeline you choose to share, plus optionally your phone number, country, existing website, and any files you attach. If you use our server enquiry form, we also collect the hosting and technical details you enter. Please do not send passwords or access keys through our forms. We also record the date and time of submission and your IP address for security and spam prevention.</p>
 <p>Our web server automatically keeps standard technical logs (such as IP address, browser type, and pages requested) to operate and secure the website.</p>
 
 @if (config('site.analytics.ga4'))
-<p>We use Google Analytics to collect aggregated information about how visitors use the website, such as pages viewed, approximate location (country/city), device, and browser. See our <a href="{{ route('legal.cookies') }}">Cookie Policy</a> for details and opt-out options.</p>
+<p>{{ config('site.analytics.require_consent') ? 'If you accept analytics cookies, we' : 'We' }} use Google Analytics to collect aggregated information about how visitors use the website, such as pages viewed, approximate location (country/city), device, and browser. See our <a href="{{ route('legal.cookies') }}">Cookie Policy</a> for details and opt-out options.</p>
 @endif
 
 <h2>How we use your information</h2>

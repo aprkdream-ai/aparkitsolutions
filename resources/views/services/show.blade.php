@@ -1,9 +1,10 @@
 @extends('layouts.app')
 
 @section('content')
+@php($isServer = ($service['form'] ?? null) === 'server')
 <x-page-hero :seo="$seo" eyebrow="Service" :title="$service['title']" :lead="$service['summary']">
     <div class="btn-row">
-        <a class="btn btn--primary" href="{{ route('project-brief', ['service' => $service['slug']]) }}">Get a Project Quote <x-icon name="arrow-right" class="icon-arrow" /></a>
+        <a class="btn btn--primary" href="{{ enquiry_url($service) }}">{{ $isServer ? 'Get Server Help' : 'Get a Project Quote' }} <x-icon name="arrow-right" class="icon-arrow" /></a>
         <a class="btn btn--outline" href="#approach">Our approach</a>
     </div>
     <x-slot:aside>
@@ -27,8 +28,38 @@
                 @foreach ($service['intro'] as $p)<p>{{ $p }}</p>@endforeach
             </div>
 
+            @if (! empty($service['problems']))
+                <div class="detail-section">
+                    <h2>When businesses call us</h2>
+                    <ul class="check-list">@foreach ($service['problems'] as $p)<li><x-icon name="alert" /><span>{{ $p }}</span></li>@endforeach</ul>
+                </div>
+            @endif
+
+            @if (! empty($service['scope']))
+                <div class="detail-section">
+                    <h2>What we can do</h2>
+                    <div class="scope">
+                        @foreach ($service['scope'] as $heading => $items)
+                            <div><h3>{{ $heading }}</h3><ul>@foreach ($items as $item)<li>{{ $item }}</li>@endforeach</ul></div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
+            @if (! empty($service['packages']))
+                <div class="detail-section" id="plans">
+                    <h2>Maintenance plans</h2>
+                    <div class="scope scope--plans">
+                        @foreach ($service['packages'] as $plan)
+                            <div><h3>{{ $plan['name'] }}</h3><p>{{ $plan['for'] }}</p><ul>@foreach ($plan['items'] as $item)<li>{{ $item }}</li>@endforeach</ul></div>
+                        @endforeach
+                    </div>
+                    <p class="field-hint mt-lg">{{ $service['packages_note'] }}</p>
+                </div>
+            @endif
+
             <div class="detail-section">
-                <h2>Benefits</h2>
+                <h2>{{ empty($service['root']) ? 'Benefits' : 'Why choose APARK' }}</h2>
                 <div class="grid grid-benefits">
                     @foreach ($service['benefits'] as $b)
                         <div class="benefit">
@@ -41,7 +72,7 @@
             </div>
 
             <div class="detail-section">
-                <h2>What’s included</h2>
+                <h2>{{ empty($service['root']) ? 'What’s included' : 'What you receive' }}</h2>
                 <ul class="check-list check-list--2">
                     @foreach ($service['deliverables'] as $d)<li><x-icon name="check-circle" /><span>{{ $d }}</span></li>@endforeach
                 </ul>
@@ -69,9 +100,9 @@
 
         <aside>
             <div class="aside-card aside-card--teal">
-                <h2>Planning your {{ $service['title'] }} project?</h2>
-                <p>Share your requirements and we will get back to you with next steps.</p>
-                <a class="btn btn--light btn--block" href="{{ route('project-brief', ['service' => $service['slug']]) }}">Get in touch <x-icon name="arrow-right" class="icon-arrow" /></a>
+                <h2>{{ $isServer ? 'Need help with a server?' : 'Planning your '.$service['title'].' project?' }}</h2>
+                <p>{{ $isServer ? 'Describe the setup and the problem. Never include passwords.' : 'Share your requirements and we will get back to you with next steps.' }}</p>
+                <a class="btn btn--light btn--block" href="{{ enquiry_url($service) }}">Get in touch <x-icon name="arrow-right" class="icon-arrow" /></a>
             </div>
             @if ($solutions->isNotEmpty())
                 <div class="aside-card">
@@ -98,7 +129,7 @@
                     <h2>Related services</h2>
                     <ul class="aside-links">
                         @foreach ($related as $r)
-                            <li><a href="{{ route('services.show', $r['slug']) }}">{{ $r['title'] }} <x-icon name="arrow-right" /></a></li>
+                            <li><a href="{{ service_url($r) }}">{{ $r['title'] }} <x-icon name="arrow-right" /></a></li>
                         @endforeach
                     </ul>
                 </div>
@@ -110,7 +141,7 @@
 @if ($projects->isNotEmpty())
 <section class="section section--off">
     <div class="container">
-        <div class="section-head"><p class="eyebrow">Related work</p><h2>Projects using this service</h2></div>
+        <div class="section-head"><p class="eyebrow">Related work</p><h2>{{ $service['work']['title'] ?? 'Projects using this service' }}</h2></div>
         <div class="grid grid-3">
             @foreach ($projects as $project)<x-project-card :project="$project" />@endforeach
         </div>
@@ -118,5 +149,5 @@
 </section>
 @endif
 
-<x-cta :service="$service['slug']" />
+<x-cta :service="$service['slug']" :server="$isServer" />
 @endsection

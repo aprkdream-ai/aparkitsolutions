@@ -9,12 +9,11 @@ use App\Support\Seo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 /** Guided project enquiry. Reuses the contact form's spam checks, backup, and email delivery. */
 class ProjectBriefController extends ContactController
 {
-    protected string $returnRoute = 'project-brief';
-
     protected string $sentTitle = 'Thank you, your project brief has been received.';
 
     protected string $sentMessage = 'We will review it and reply with questions or suggested next steps.';
@@ -56,10 +55,20 @@ class ProjectBriefController extends ContactController
             'Additional requirements' => $input['requirements'] ?? null,
         ]);
 
+        // Private storage with random names: uploads are never reachable from the web.
+        $attachments = collect($request->file('attachments', []))->map(fn ($file) => [
+            'name' => Str::limit(preg_replace('/[^\w.\- ]+/u', '_', $file->getClientOriginalName()), 120, ''),
+            'path' => $file->store('contact/attachments', 'local'),
+        ])->filter(fn ($a) => $a['path'])->values()->all();
+
         return $this->deliver($request, array_filter([
+            'attachments' => $attachments,
             'form' => 'project_brief',
             'name' => $input['name'],
             'email' => $input['email'],
+            'phone' => $input['phone'] ?? null,
+            'country' => $input['country'] ?? null,
+            'existing_site' => $input['existing_site'] ?? null,
             'company' => $input['company'] ?? null,
             'service_title' => config('site.contact.project_types')[$input['project_type']]['label'],
             'industry_title' => $this->industryTitle($input['industry'] ?? null),

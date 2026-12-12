@@ -68,7 +68,7 @@ class ContactFormTest extends TestCase
     public function test_valid_submission_sends_mail_and_stores_backup(): void
     {
         $this->submit()
-            ->assertRedirect('/contact')
+            ->assertRedirect('/thank-you')
             ->assertSessionHas('contact_status', 'sent');
 
         Mail::assertSent(ContactSubmitted::class, function (ContactSubmitted $mail) {
@@ -98,7 +98,7 @@ class ContactFormTest extends TestCase
     public function test_honeypot_is_silently_rejected(): void
     {
         $this->submit(['website' => 'http://spam.example'])
-            ->assertRedirect('/contact')->assertSessionHas('contact_status', 'sent');
+            ->assertRedirect('/thank-you')->assertSessionHas('contact_status', 'sent');
         Mail::assertNothingSent();
     }
 

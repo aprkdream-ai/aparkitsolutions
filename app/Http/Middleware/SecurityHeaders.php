@@ -17,8 +17,13 @@ class SecurityHeaders
         $h->set('X-Frame-Options', 'SAMEORIGIN');
         $h->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $h->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), interest-cohort=()');
-        $ga = config('site.analytics.ga4') ? ' https://www.googletagmanager.com' : '';
+        $ads = (bool) config('site.analytics.ads_id');
+        $ga = config('site.analytics.ga4') || $ads ? ' https://www.googletagmanager.com' : '';
         $gaConnect = $ga ? ' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com' : '';
+        if ($ads) {
+            $ga .= ' https://www.googleadservices.com https://googleads.g.doubleclick.net';
+            $gaConnect .= ' https://www.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com';
+        }
 
         $h->set('Content-Security-Policy', implode('; ', [
             "default-src 'self'",
@@ -27,7 +32,7 @@ class SecurityHeaders
             "img-src 'self' data: https:",
             "font-src 'self'",
             "connect-src 'self'".$gaConnect,
-            'frame-src https://www.google.com https://maps.google.com',
+            'frame-src https://www.google.com https://maps.google.com'.($ads ? ' https://td.doubleclick.net https://www.googletagmanager.com' : ''),
             "form-action 'self'",
             "base-uri 'self'",
             "frame-ancestors 'self'",

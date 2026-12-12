@@ -6,6 +6,9 @@ Email: {{ $data['email'] }}
 @endif
 @if (! empty($data['company']))Company: {{ $data['company'] }}
 @endif
+@foreach (['country' => 'Country', 'existing_site' => 'Website', 'urgency' => 'Urgency'] as $k => $l)@if (! empty($data[$k])){{ $l }}: {{ $data[$k] }}
+@endif
+@endforeach
 @if (! empty($data['service_title']))Service: {{ $data['service_title'] }}
 @endif
 @if (! empty($data['industry_title']))Industry: {{ $data['industry_title'] }}

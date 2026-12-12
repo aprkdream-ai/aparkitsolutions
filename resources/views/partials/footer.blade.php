@@ -4,7 +4,7 @@
         <div class="footer-grid">
             <div class="footer-brand">
                 <x-brand footer />
-                <p>A custom software engineering and business automation company building practical technology solutions for growing businesses and enterprises.</p>
+                <p>A software development and IT infrastructure company that builds, deploys, and manages practical technology for growing businesses.</p>
                 <p class="footer-slogan">{{ config('site.slogans.1') }}</p>
                 @if (config('site.social'))
                     <div class="socials">
@@ -18,8 +18,8 @@
             <div>
                 <p class="footer-title">Services</p>
                 <ul class="footer-links">
-                    @foreach ($footerServices->take(6) as $s)
-                        <li><a href="{{ route('services.show', $s['slug']) }}">{{ $s['short'] ?? $s['title'] }}</a></li>
+                    @foreach ($footerServices->only(config('site.footer_services')) as $s)
+                        <li><a href="{{ service_url($s) }}">{{ $s['short'] ?? $s['title'] }}</a></li>
                     @endforeach
                     <li><a href="{{ route('services.index') }}">Browse all services →</a></li>
                 </ul>
@@ -32,6 +32,7 @@
                     @foreach ($navItems->whereNotIn('route', ['home', 'services.index', 'about', 'contact']) as $item)
                         <li><a href="{{ route($item['route']) }}">{{ $item['footer'] ?? $item['label'] }}</a></li>
                     @endforeach
+                    <li><a href="{{ route('market', 'india') }}">Software Development in India</a></li>
                     <li><a href="{{ route('contact') }}">Contact Us</a></li>
                 </ul>
             </div>
@@ -49,6 +50,7 @@
                         <li itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="{{ config('site.name') }}"><x-icon name="map-pin" />@include('partials.postal-address')</li>
                     @endif
                     <li><x-icon name="message" /><a href="{{ route('project-brief') }}">Send us your project details</a></li>
+                    <li><x-icon name="database" /><a href="{{ route('server-enquiry') }}">Request server support</a></li>
                 </ul>
             </div>
         </div>
@@ -62,6 +64,7 @@
                 <li><a href="{{ route('legal.privacy') }}">Privacy Policy</a></li>
                 <li><a href="{{ route('legal.terms') }}">Terms &amp; Conditions</a></li>
                 <li><a href="{{ route('legal.cookies') }}">Cookie Policy</a></li>
+                @if ((config('site.analytics.ga4') || config('site.analytics.ads_id')) && config('site.analytics.require_consent') && config('site.indexable'))<li><button type="button" class="link-btn" data-consent-open>Cookie settings</button></li>@endif
                 <li><a href="{{ route('sitemap') }}">Sitemap</a></li>
             </ul>
         </div>

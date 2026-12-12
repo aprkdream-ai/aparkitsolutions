@@ -18,6 +18,9 @@
 </table>
 @if (config('site.analytics.ga4'))
 <h2>Analytics cookies</h2>
+@if (config('site.analytics.require_consent'))
+<p>These are set only after you choose “Accept” in our cookie notice. Your choice is stored in your browser (local storage key <code>apark-consent</code>). You can change it at any time with “Cookie settings” in the footer.</p>
+@endif
 <p>We use <strong>Google Analytics 4</strong> to understand how visitors use the website (for example, which pages are visited and how people arrive at the site). This helps us improve our content. Google Analytics sets the following cookies:</p>
 <table>
     <thead><tr><th>Cookie</th><th>Purpose</th><th>Duration</th></tr></thead>
@@ -26,7 +29,11 @@
         <tr><td><code>_ga_*</code></td><td>Maintains session state for Google Analytics 4.</td><td>2 years</td></tr>
     </tbody>
 </table>
-<p>The information is aggregated and is not used to identify you personally. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out browser add-on</a> or by blocking cookies in your browser. We do not use advertising cookies.</p>
+<p>The information is aggregated and is not used to identify you personally. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out browser add-on</a> or by blocking cookies in your browser. @unless (config('site.analytics.ads_id'))We do not use advertising cookies.@endunless</p>
+@if (config('site.analytics.ads_id'))
+<h2>Advertising cookies</h2>
+<p>We use <strong>Google Ads conversion tracking</strong> to learn whether an advert led to an enquiry. It may set cookies such as <code>_gcl_au</code> (90 days). We do not send the contents of your enquiry to Google.</p>
+@endif
 @else
 <p>We do not currently use analytics, advertising, or tracking cookies. If this changes, we will update this policy and ask for your consent where required.</p>
 @endif

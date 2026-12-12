@@ -37,6 +37,22 @@ if (! function_exists('email_obfuscate')) {
     }
 }
 
+if (! function_exists('service_url')) {
+    /** Canonical URL of a service: entries with 'root' => true live at /{slug}, the rest at /services/{slug}. */
+    function service_url(array $service): string
+    {
+        return empty($service['root']) ? route('services.show', $service['slug']) : route('landing.'.$service['slug']);
+    }
+}
+
+if (! function_exists('enquiry_url')) {
+    /** Where a service's call to action leads: the server enquiry form or the project brief, prefilled. */
+    function enquiry_url(array $service): string
+    {
+        return route(($service['form'] ?? null) === 'server' ? 'server-enquiry' : 'project-brief', ['service' => $service['slug']]);
+    }
+}
+
 if (! function_exists('whatsapp_url')) {
     function whatsapp_url(?string $text = null): ?string
     {

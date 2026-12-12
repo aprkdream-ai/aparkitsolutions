@@ -20,8 +20,9 @@
     <meta name="theme-color" content="#0F766E">
     @stack('head')
     <script src="{{ asset_v('assets/js/app.js') }}" defer></script>
-    @if (config('site.analytics.ga4') && config('site.indexable'))
-        <script src="{{ asset_v('assets/js/analytics.js') }}" data-ga4="{{ config('site.analytics.ga4') }}" defer></script>
+    @if ((config('site.analytics.ga4') || config('site.analytics.ads_id')) && config('site.indexable'))
+        <script src="{{ asset_v('assets/js/analytics.js') }}" data-ga4="{{ config('site.analytics.ga4') }}" data-ads="{{ config('site.analytics.ads_id') }}" data-ads-lead="{{ config('site.analytics.ads_lead_label') }}"
+            @if (config('site.analytics.require_consent')) data-consent="{{ route('legal.cookies') }}" @endif defer></script>
     @endif
 </head>
 <body>

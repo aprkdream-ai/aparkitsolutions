@@ -470,14 +470,8 @@ return [
         'related' => ['cloud-deployment-consulting', 'web-application-development', 'custom-software-development'],
     ],
 
-    /*
-    | The two entries below are drafts: hidden in production and noindexed. They are based on the existing
-    | statements that APARK reviews and takes over code and works alongside in-house teams.
-    | Owner: remove 'draft' => true once you confirm these are offered as services.
-    */
     'legacy-software-modernization' => [
         'enabled' => true,
-        'draft' => true,
         'short' => 'Legacy Modernization',
         'tech' => ['PHP', 'Laravel', 'CodeIgniter', 'Zend Framework', 'MySQL', 'REST APIs', 'Docker', 'AWS'],
         'title' => 'Legacy Software Modernization',
@@ -520,7 +514,6 @@ return [
 
     'dedicated-development-teams' => [
         'enabled' => true,
-        'draft' => true,
         'short' => 'Dedicated Teams',
         'tech' => ['Laravel', 'Node.js', 'Python', 'React.js', 'Next.js', 'React Native', 'Flutter', 'AWS'],
         'title' => 'Dedicated Development Teams',
@@ -559,4 +552,4 @@ return [
         ],
         'related' => ['custom-software-development', 'web-application-development', 'software-maintenance-support'],
     ],
-];
+] + require __DIR__.'/services-infrastructure.php';

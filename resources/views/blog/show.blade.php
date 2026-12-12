@@ -42,7 +42,7 @@
                 <div class="aside-card">
                     <h2>Related services</h2>
                     <ul class="aside-links">
-                        @foreach ($services as $s)<li><a href="{{ route('services.show', $s['slug']) }}">{{ $s['title'] }} <x-icon name="arrow-right" /></a></li>@endforeach
+                        @foreach ($services as $s)<li><a href="{{ service_url($s) }}">{{ $s['title'] }} <x-icon name="arrow-right" /></a></li>@endforeach
                     </ul>
                 </div>
             @endif

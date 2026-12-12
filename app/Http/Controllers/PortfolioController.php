@@ -51,9 +51,25 @@ class PortfolioController extends Controller
         return view('portfolio.show', [
             'seo' => $seo,
             'project' => $project,
+            'layers' => $this->layers($project['tech'] ?? []),
             'services' => collect($project['services'] ?? [])->map(fn ($s) => Content::find('services', $s))->filter(),
             'industry' => $project['industry'] ? Content::find('industries', $project['industry']) : null,
             'more' => Content::projects()->except($slug)->where('category', $project['category'])->take(3),
         ]);
+    }
+
+    /** Groups a project's documented technologies by architectural layer; adds nothing that is not in its 'tech' list. */
+    protected function layers(array $tech)
+    {
+        $map = [
+            'Front end' => ['React.js', 'Next.js', 'JavaScript', 'Bootstrap', 'jQuery', 'Chrome Extension', 'DataTables', 'Chart.js'],
+            'Application' => ['Laravel', 'PHP', 'CodeIgniter', 'Zend Framework', 'Node.js', 'Python', 'Django', 'Flask'],
+            'Data' => ['MySQL', 'PostgreSQL', 'MongoDB', 'Redis'],
+            'AI and automation' => ['AI Integration', 'AI / LLM', 'OCR', 'n8n'],
+            'APIs and integrations' => ['REST APIs', 'WebSocket', 'LinkedIn API', 'OAuth', 'Social Login', 'Google Maps APIs', 'Excel Import', 'Stripe', 'Razorpay', 'PayPal', 'Payment Gateway'],
+            'Infrastructure' => ['Docker', 'AWS'],
+        ];
+
+        return collect($map)->map(fn ($items) => collect($tech)->intersect($items)->values())->filter->isNotEmpty();
     }
 }

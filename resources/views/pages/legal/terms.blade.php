@@ -11,6 +11,10 @@
 <h2>Information on this website</h2>
 <p>Content on this website is provided for general information. While we aim to keep it accurate and current, we make no warranties about its completeness or suitability for any particular purpose. Nothing on this website constitutes a binding offer. Project scope, pricing, and terms are agreed separately in writing.</p>
 
+<h2>Client projects</h2>
+<p>Development, server, and maintenance work is covered by a separate written agreement. Unless that agreement says otherwise, the client receives the source code, documentation, and access created for the project on completion and full payment. Open-source components keep their own licences.</p>
+<p>Hosting, cloud, domain, and licence charges are billed by the relevant provider. {{ $name }} does not own or control third-party infrastructure, and support hours and response targets apply only as agreed in writing.</p>
+
 <h2>Intellectual property</h2>
 <p>Unless otherwise stated, the content, design, and branding on this website belong to {{ $name }} and may not be reproduced without permission. Third-party trademarks belong to their respective owners.</p>
 

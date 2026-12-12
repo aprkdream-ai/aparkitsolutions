@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 2026-11-06_
+_Last updated: 2026-12-12_
 
 ## Stage
 Live on Hostinger (aparkitsolutions.com, PHP 8.3, behind the Hostinger CDN, SSL active). **Last deployed 2026-12-04** (commit 04fc367: everything through the enterprise repositioning, SEO fixes and the 3 new projects); smoke tests passed. Server layout: release unpacked in `domains/aparkitsolutions.com/public_html` (root `.htaccess` rewrites to `public/`); the server `.env` is kept; backup at `domains/aparkitsolutions.com/backup-20261204.tgz`.
@@ -52,7 +52,7 @@ Before: A- overall (On-page A+, GEO A+, Performance A-, Usability C, Links D+). 
 - Note (local only): this Mac's IPv6 route to smtp.gmail.com times out, so local mail sends may hang; production is unaffected
 
 ## Next recommended task
-Owner review of the items under "Enterprise repositioning", then deploy per `DEPLOYMENT.md`.
+Owner review of "Build, Deploy, Manage" below, then deploy per `DEPLOYMENT.md`.
 
 ## SEO & conversion pass (2026-11-03)
 - Home hero: descriptive H1 "Custom Software Development for Growing Businesses"; the slogan became the kicker `<p>` (no longer inside the H1); secondary CTA "View Our Work" → portfolio. Home service grid shows the first 9 services (3×3); `/services` lists all
@@ -83,8 +83,7 @@ The host rewrites into `/public`, so `/public/*` served an indexable, self-canon
 - Not yet measured on production. Compare gzip on: without it, the inline CSS makes results misleading
 
 ### Owner to confirm
-- `legacy-software-modernization` and `dedicated-development-teams` are `'draft' => true` in `content/services.php`. Remove the flag if offered; home, nav groups, sitemap, and forms pick them up automatically
-- Not on the site because they are not in the verified stack: .NET, Vue.js, SQL Server, Google Cloud, Azure, OpenAI by name. Add to `content/tech.php` only if genuine
+- Not on the site because they are not in the verified stack: .NET, Vue.js, Google Cloud, Azure. Add to `content/tech.php` only if genuine
 - Review the `challenge` and `solution` text in `content/projects.php`
 - DoctorBuddy links to `uat.doctorbuddy.in` with a screenshot from it, at the owner's request (2026-11-06). The UAT site is patient-facing, while the case study text describes doctor and MR meetings: update the text if the product has changed, and switch the link to production when ready
 - Qonsistic's public link is `qonsistic.aaochaletaxi.com` over http: replace it if there is a production domain
@@ -93,3 +92,21 @@ The host rewrites into `/public`, so `/public/*` served an indexable, self-canon
 - Ports 8000 and 8001 are used by other local apps
 - A/B against an old copy needs a real `vendor/` copy: a symlink makes Composer load the current `app/` classes
 - Single Lighthouse runs can be wildly wrong (one production run showed TBT 9.8 s; reruns 10–20 ms). Use the median of several
+
+## Build, Deploy, Manage (2026-12-12, NOT deployed)
+- New business line: servers, cloud, DevOps. Home H1 is now "Build, Deploy & Manage Your Digital Infrastructure."; services are grouped by `stage` in `content/service-groups.php`
+- 10 root-level service pages in `content/services-infrastructure.php` (`'root' => true`): server-management, vps-server-setup, server-migration, cloud-infrastructure, laravel/nodejs/python-deployment, devops-services, server-maintenance, white-label-development. Always link with `service_url($service)`; `/services/{slug}` 301s to them
+- `/saas-development`, `/erp-crm-development`, `/ai-development` 301 to the existing service pages (no duplicates)
+- 5 country pages from `content/markets.php`; no hreflang (all are English pages with different content); none claims a local office
+- `/server-enquiry` form; `/project-brief` gained phone, country, website, and attachments (3 × 4 MB, stored in `storage/app/private/contact/attachments` under random names, emailed). All forms now end on `/thank-you` (noindex)
+- Cookie notice: Google tags load only after "Accept" (`ANALYTICS_REQUIRE_CONSENT`), so GA4 numbers will drop. New optional env: `CONTACT_MEETING_URL`, `GOOGLE_ADS_ID`, `GOOGLE_ADS_LEAD_LABEL`. New GA events: `email_click`, `meeting_click`
+- Legacy modernization and dedicated teams are published (owner's brief lists them). Founder section on About; 10 articles; "Technical architecture" on case studies, derived from each project's `tech`
+- Verified: 102 tests, 1064 assertions; 204 URLs crawled, 0 broken; no overflow at 320/375/768/1100 px; consent, upload, and thank-you redirect tested in Chrome. Lighthouse not re-run
+- Local PHP: use `/usr/local/opt/php/bin/php` (8.5); `/usr/local/bin/php` is now 8.1
+
+### Owner to confirm
+- Maintenance plan contents (Essential, Business, Custom) in `content/services-infrastructure.php`; no prices are shown
+- White-label terms (NDA, no client contact) and quoting in USD, GBP, AUD, and AED on the country pages
+- Privacy, cookie, and terms pages changed: review them and set `LEGAL_UPDATED` in `.env.production`
+- Server PHP limits: `upload_max_filesize` ≥ 4M and `post_max_size` ≥ 16M
+- Old attachments are not deleted automatically; clear them in line with the privacy policy

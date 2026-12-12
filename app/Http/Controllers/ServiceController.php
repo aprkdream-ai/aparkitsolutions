@@ -11,8 +11,8 @@ class ServiceController extends Controller
     {
         return view('services.index', [
             'seo' => Seo::make(
-                'Software & Web Development Services',
-                'Custom software, ERP/CRM, SaaS, web and mobile apps, API integration, AI automation, e-commerce, and cloud consulting from APARK IT Solutions.',
+                'Software, Server & DevOps Services',
+                'Custom software, SaaS, ERP/CRM, and AI development, plus VPS management, server migration, DevOps, deployment, and monthly maintenance.',
                 ['breadcrumbs' => ['Services' => null]]
             ),
             'services' => Content::services(),
@@ -24,6 +24,23 @@ class ServiceController extends Controller
     {
         $service = Content::find('services', $slug) ?? abort(404);
 
+        return empty($service['root']) ? $this->page($service) : redirect(service_url($service), 301);
+    }
+
+    /** Services that live at the site root, e.g. /server-management. */
+    public function landing(string $slug)
+    {
+        return $this->page(Content::find('services', $slug) ?? abort(404));
+    }
+
+    protected function page(array $service)
+    {
+        $slug = $service['slug'];
+        $projects = Content::projects()->filter(fn ($p) => in_array($slug, $p['services'] ?? []))->take(3);
+        if ($projects->isEmpty()) {
+            $projects = collect($service['work']['projects'] ?? [])->map(fn ($p) => Content::find('projects', $p))->filter();
+        }
+
         $seo = Seo::make($service['meta_title'], $service['meta_description'], [
             'breadcrumbs' => ['All Services' => route('services.index'), $service['title'] => null],
         ])->schema([
@@ -31,7 +48,7 @@ class ServiceController extends Controller
             'name' => $service['title'],
             'description' => $service['meta_description'],
             'serviceType' => $service['title'],
-            'url' => route('services.show', $slug),
+            'url' => service_url($service),
             'provider' => Seo::organization(),
         ]);
         if ($service['draft']) {
@@ -42,7 +59,7 @@ class ServiceController extends Controller
             'seo' => $seo,
             'service' => $service,
             'related' => collect($service['related'] ?? [])->map(fn ($s) => Content::find('services', $s))->filter(),
-            'projects' => Content::projects()->filter(fn ($p) => in_array($slug, $p['services'] ?? []))->take(3),
+            'projects' => $projects,
             'posts' => Content::posts()->filter(fn ($p) => in_array($slug, $p['services']))->take(3),
             'solutions' => Content::solutions()->filter(fn ($s) => $s['services']->contains('slug', $slug))->take(3),
         ]);

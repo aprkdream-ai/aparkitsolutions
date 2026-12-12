@@ -7,8 +7,10 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ProjectBriefController;
 use App\Http\Controllers\SeoController;
+use App\Http\Controllers\ServerEnquiryController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Middleware\PublicPageCache;
+use App\Support\Content;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -26,6 +28,19 @@ Route::withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, Pr
 
         Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
         Route::get('/services/{slug}', [ServiceController::class, 'show'])->name('services.show');
+
+        // Services with their own root URL ('root' => true in content/services*.php), e.g. /server-management
+        foreach (Content::list('services') as $slug => $service) {
+            if (! empty($service['root'])) {
+                Route::get('/'.$slug, [ServiceController::class, 'landing'])->defaults('slug', $slug)->name('landing.'.$slug);
+            }
+        }
+
+        // Country pages (content/markets.php)
+        Route::get('/software-development-company-{market}', [PageController::class, 'market'])
+            ->whereIn('market', array_keys(Content::list('markets')))->name('market');
+
+        Route::get('/thank-you', [PageController::class, 'thankYou'])->name('thank-you');
 
         Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio.index');
         Route::get('/portfolio/{slug}', [PortfolioController::class, 'show'])->name('portfolio.show');
@@ -54,8 +69,14 @@ Route::get('/contact/captcha', [ContactController::class, 'captcha'])->middlewar
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:contact')->name('contact.store');
 Route::get('/project-brief', [ProjectBriefController::class, 'show'])->name('project-brief');
 Route::post('/project-brief', [ProjectBriefController::class, 'submit'])->middleware('throttle:contact')->name('project-brief.store');
+Route::get('/server-enquiry', [ServerEnquiryController::class, 'show'])->name('server-enquiry');
+Route::post('/server-enquiry', [ServerEnquiryController::class, 'submit'])->middleware('throttle:contact')->name('server-enquiry.store');
 
 // 301 redirects for changed or common alternate URLs.
 Route::permanentRedirect('/contact-us', '/contact');
 Route::permanentRedirect('/about-us', '/about');
 Route::permanentRedirect('/insights', '/blog');
+// Short URLs for services that already have an established page: one page per topic, no duplicates.
+Route::permanentRedirect('/saas-development', '/services/saas-product-development');
+Route::permanentRedirect('/erp-crm-development', '/services/erp-crm-solutions');
+Route::permanentRedirect('/ai-development', '/services/ai-integration-automation');

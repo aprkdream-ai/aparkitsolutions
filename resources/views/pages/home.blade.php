@@ -5,12 +5,12 @@
 <section class="hero">
     <div class="container hero-grid">
         <div>
-            <p class="hero-kicker">Custom software development &amp; business automation</p>
-            <h1>We Build Intelligent Software Systems That Power Your Business.</h1>
-            <p class="lead">From custom business applications and enterprise platforms to AI-powered automation, we turn complex business requirements into scalable software solutions.</p>
+            <p class="hero-kicker">Custom software development, cloud &amp; server management</p>
+            <h1>Build, Deploy &amp; Manage Your Digital Infrastructure.</h1>
+            <p class="lead">APARK IT Solutions helps startups and businesses build powerful software applications, deploy reliable server infrastructure, and automate operations through modern technology.</p>
             <div class="btn-row">
                 <a class="btn btn--light" href="{{ route('project-brief') }}">Discuss Your Project <x-icon name="arrow-right" class="icon-arrow" /></a>
-                <a class="btn btn--ghost-light" href="{{ route('portfolio.index') }}">Explore Our Work</a>
+                <a class="btn btn--ghost-light" href="{{ route('services.index') }}">Explore Our Services</a>
             </div>
         </div>
         <div class="hero-visual">@include('partials.hero-art')</div>
@@ -20,13 +20,45 @@
 {{-- Company overview: verified figures only, all derived from content files --}}
 <section class="trust" aria-label="Company overview">
     <div class="container trust-grid">
-        <p class="trust-text">APARK IT Solutions is a custom software engineering and business automation company. We build intelligent software systems that power your business, delivering practical technology solutions for growing businesses and enterprises.</p>
+        <p class="trust-text">APARK IT Solutions is a software development and IT infrastructure company in India. We build your software, deploy it on the right servers, and manage the digital systems your business runs on.</p>
         <dl class="trust-stats">
             <div><dt>Projects delivered</dt><dd>{{ $projectCount }}</dd></div>
             <div><dt>Industries served</dt><dd>{{ $industries->count() }}</dd></div>
             <div><dt>Technologies in our stack</dt><dd>{{ collect($tech)->flatten()->count() }}</dd></div>
             <div><dt>Founded</dt><dd>2024</dd></div>
         </dl>
+    </div>
+</section>
+
+{{-- Services by outcome: Build, Deploy, Manage --}}
+<section class="section" id="services">
+    <div class="container">
+        <div class="section-head section-head--row">
+            <div>
+                <p class="eyebrow">What we do</p>
+                <h2>Custom software development, deployment &amp; server management</h2>
+                <p class="lead">One team to build your software, deploy it on the right infrastructure, and manage it once your business depends on it.</p>
+            </div>
+            <a class="btn btn--outline" href="{{ route('services.index') }}">View all services <x-icon name="arrow-right" class="icon-arrow" /></a>
+        </div>
+        <div class="outcomes">
+            @foreach (['Build' => 'Software, SaaS, ERP, CRM, mobile applications, and AI.', 'Deploy' => 'VPS, cloud, migration, and DevOps.', 'Manage' => 'Maintenance, monitoring, and technical support.'] as $stage => $text)
+                <div class="outcome">
+                    <p class="outcome-title">{{ $stage }}</p>
+                    <p class="outcome-text">{{ $text }}</p>
+                    @foreach ($serviceGroups->where('stage', $stage) as $group)
+                        <div class="service-group">
+                            <p class="service-group-title">{{ $group['title'] }}</p>
+                            <ul>
+                                @foreach ($group['items'] as $service)
+                                    <li><a href="{{ service_url($service) }}"><x-icon :name="$service['icon']" /><span>{{ $service['title'] }}</span></a></li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endforeach
+                </div>
+            @endforeach
+        </div>
     </div>
 </section>
 
@@ -56,51 +88,45 @@
     </div>
 </section>
 
-{{-- Services --}}
-<section class="section" id="services">
-    <div class="container">
-        <div class="section-head section-head--row">
-            <div>
-                <p class="eyebrow">Core services</p>
-                <h2>Custom software, web &amp; mobile app development services</h2>
-                <p class="lead">From focused internal tools to complete enterprise platforms, we design, build, and support intelligent systems that power daily operations and are ready to grow.</p>
+{{-- Server, cloud, and DevOps --}}
+<section class="section">
+    <div class="container split">
+        <div>
+            <p class="eyebrow">Server, cloud &amp; DevOps</p>
+            <h2>Your server, looked after by people who understand the application</h2>
+            <p class="lead">We set up, migrate, and maintain Linux VPS and cloud servers, and deploy Laravel, Node.js, and Python applications on them.</p>
+            <ul class="check-list mt-lg">
+                <li><x-icon name="check-circle" /><span><strong>Set up:</strong> Nginx or Apache, Plesk, databases, SSL, and DNS</span></li>
+                <li><x-icon name="check-circle" /><span><strong>Move:</strong> shared hosting to VPS, with a tested copy and a way back</span></li>
+                <li><x-icon name="check-circle" /><span><strong>Release:</strong> Docker, PM2, and GitHub-based deployment</span></li>
+                <li><x-icon name="check-circle" /><span><strong>Maintain:</strong> updates, backups, and monitoring on a monthly plan</span></li>
+            </ul>
+            <div class="btn-row mt-lg">
+                <a class="btn btn--primary" href="{{ route('server-enquiry') }}">Get Server Help <x-icon name="arrow-right" class="icon-arrow" /></a>
+                <a class="btn btn--outline" href="{{ route('landing.server-maintenance') }}">See maintenance plans</a>
             </div>
-            <a class="btn btn--outline" href="{{ route('services.index') }}">View all services <x-icon name="arrow-right" class="icon-arrow" /></a>
+            <p class="field-hint mt-lg">Hosting charges are paid directly to your provider.</p>
         </div>
-        <div class="service-groups">
-            @foreach ($serviceGroups as $group)
-                <div class="service-group">
-                    <p class="service-group-title">{{ $group['title'] }}</p>
-                    <p class="service-group-text">{{ $group['text'] }}</p>
-                    <ul>
-                        @foreach ($group['items'] as $service)
-                            <li><a href="{{ route('services.show', $service['slug']) }}"><x-icon :name="$service['icon']" /><span>{{ $service['title'] }}</span></a></li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endforeach
-        </div>
+        <div class="infra-visual">@include('partials.infra-art')</div>
     </div>
 </section>
 
-{{-- Industries --}}
-@if ($industries->isNotEmpty())
+{{-- AI and automation --}}
 <section class="section section--mint">
-    <div class="container">
-        <div class="section-head center">
-            <p class="eyebrow">Industry solutions</p>
-            <h2>Solutions shaped by industry context</h2>
-            <p class="lead">Different sectors face different constraints. We adapt our approach to the realities of yours.</p>
+    <div class="container split split--top">
+        <div>
+            <p class="eyebrow">AI &amp; automation</p>
+            <h2>AI where it removes real work</h2>
+            <p class="lead">Chatbots, document processing, and workflow automation connected to the systems you already use.</p>
+            <a class="link-arrow" href="{{ route('services.show', 'ai-integration-automation') }}">Explore AI and automation <x-icon name="arrow-right" /></a>
         </div>
-        @php($perIndustry = \App\Support\Content::projects()->countBy('industry'))
-        <div class="grid grid-industries">
-            @foreach ($industries as $industry)
-                <x-industry-tile :industry="$industry" :count="$perIndustry[$industry['slug']] ?? 0" />
+        <ul class="check-list check-list--2">
+            @foreach (['Chatbots that answer from your own content', 'OCR and data extraction from documents', 'OpenAI and OpenRouter integrations', 'Local models with Ollama for private data', 'Voice assistant integrations', 'Approvals and follow-ups with n8n'] as $item)
+                <li><x-icon name="check-circle" /><span>{{ $item }}</span></li>
             @endforeach
-        </div>
+        </ul>
     </div>
 </section>
-@endif
 
 {{-- Case studies --}}
 @if ($spotlight->isNotEmpty())
@@ -146,8 +172,27 @@
 </section>
 @endif
 
-{{-- Development approach --}}
+{{-- Industries --}}
+@if ($industries->isNotEmpty())
 <section class="section section--off">
+    <div class="container">
+        <div class="section-head center">
+            <p class="eyebrow">Industry solutions</p>
+            <h2>Solutions shaped by industry context</h2>
+            <p class="lead">Different sectors face different constraints. We adapt our approach to the realities of yours.</p>
+        </div>
+        @php($perIndustry = \App\Support\Content::projects()->countBy('industry'))
+        <div class="grid grid-industries">
+            @foreach ($industries as $industry)
+                <x-industry-tile :industry="$industry" :count="$perIndustry[$industry['slug']] ?? 0" />
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+{{-- Development approach --}}
+<section class="section">
     <div class="container">
         <div class="section-head center">
             <p class="eyebrow">Development approach</p>
@@ -159,7 +204,7 @@
 </section>
 
 {{-- Technology --}}
-<section class="section">
+<section class="section section--off">
     <div class="container">
         <div class="section-head center">
             <p class="eyebrow">Technology capabilities</p>
@@ -186,6 +231,7 @@
                 ['Scalable architecture', 'Designed so new users, features, and integrations do not mean starting over.'],
                 ['Transparent process', 'Clear scope, regular demos on staging, and honest timelines.'],
                 ['Practical AI adoption', 'AI where it adds real value, with people reviewing what needs judgement.'],
+                ['Development and servers together', 'The team that writes the software can also deploy it and look after the server.'],
                 ['Integration with existing systems', 'We extend what you already have and work alongside your team.'],
                 ['Long-term technical support', 'Maintenance, monitoring, and improvements as your business changes.'],
             ] as [$title, $text])

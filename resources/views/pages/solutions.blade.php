@@ -31,7 +31,7 @@
                                 <li><span>{{ $service['title'] }}</span></li>
                             @else
                                 @php($linked[] = 's:'.$service['slug'])
-                                <li><a href="{{ route('services.show', $service['slug']) }}">{{ $service['title'] }} <x-icon name="arrow-right" /></a></li>
+                                <li><a href="{{ service_url($service) }}">{{ $service['title'] }} <x-icon name="arrow-right" /></a></li>
                             @endif
                         @endforeach
                     </ul>

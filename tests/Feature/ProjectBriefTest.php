@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Mail\ContactAcknowledgement;
 use App\Mail\ContactSubmitted;
 use App\Support\Captcha;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
@@ -82,7 +83,7 @@ class ProjectBriefTest extends TestCase
 
     public function test_valid_brief_is_emailed_and_stored_with_every_section(): void
     {
-        $this->post('/project-brief', $this->payload())->assertRedirect('/project-brief')->assertSessionHas('contact_status', 'sent');
+        $this->post('/project-brief', $this->payload())->assertRedirect('/thank-you')->assertSessionHas('contact_status', 'sent');
 
         Mail::assertSent(ContactSubmitted::class, function ($mail) {
             $d = $mail->data;
@@ -128,8 +129,8 @@ class ProjectBriefTest extends TestCase
 
     public function test_spam_gets_a_success_response_but_sends_nothing(): void
     {
-        $this->post('/project-brief', $this->payload(['website' => 'http://spam.test']))->assertRedirect('/project-brief');
-        $this->post('/project-brief', $this->payload(['form_token' => Crypt::encryptString((string) now()->timestamp)]))->assertRedirect('/project-brief');
+        $this->post('/project-brief', $this->payload(['website' => 'http://spam.test']))->assertRedirect('/thank-you');
+        $this->post('/project-brief', $this->payload(['form_token' => Crypt::encryptString((string) now()->timestamp)]))->assertRedirect('/thank-you');
         Mail::assertNothingSent();
     }
 
@@ -145,5 +146,49 @@ class ProjectBriefTest extends TestCase
     {
         $this->post('/project-brief', $this->payload(['challenge' => 'Visit http://spam.test for cheap watches today']));
         Mail::assertSent(ContactAcknowledgement::class, fn ($m) => ! str_contains($m->render(), 'cheap watches'));
+    }
+
+    public function test_attachments_are_stored_privately_and_emailed(): void
+    {
+        $file = UploadedFile::fake()->createWithContent('scope notes.txt', 'Plain text requirements for the project.');
+        $this->post('/project-brief', $this->payload(['attachments' => [$file], 'phone' => '+44 20 7946 0000', 'country' => 'United Kingdom', 'existing_site' => 'example.com']))
+            ->assertRedirect('/thank-you');
+
+        $stored = Storage::disk('local')->files('contact/attachments');
+        $this->assertCount(1, $stored);
+        $this->assertStringNotContainsString('scope', $stored[0]);
+        Mail::assertSent(ContactSubmitted::class, fn ($m) => count($m->attachments()) === 1 && $m->data['country'] === 'United Kingdom'
+            && $m->data['attachments'][0]['name'] === 'scope notes.txt' && str_contains($m->render(), 'example.com'));
+    }
+
+    public function test_unsafe_or_excessive_attachments_are_rejected(): void
+    {
+        $php = UploadedFile::fake()->createWithContent('shell.php', '<?php echo 1;');
+        $this->post('/project-brief', $this->payload(['attachments' => [$php]]))->assertSessionHasErrors('attachments.0');
+        // A real upload: the fake reports a MIME type based on the name only.
+        file_put_contents($tmp = tempnam(sys_get_temp_dir(), 'up'), '<?php echo 1;');
+        $disguised = new UploadedFile($tmp, 'photo.png', 'image/png', null, true);
+        $this->post('/project-brief', $this->payload(['attachments' => [$disguised]]))->assertSessionHasErrors('attachments.0');
+        $four = array_map(fn ($i) => UploadedFile::fake()->createWithContent("{$i}.txt", 'text'), range(1, 4));
+        $this->post('/project-brief', $this->payload(['attachments' => $four]))->assertSessionHasErrors('attachments');
+        $this->post('/project-brief', $this->payload(['existing_site' => 'javascript:alert(1)']))->assertSessionHasErrors('existing_site');
+        Mail::assertNothingSent();
+        $this->assertSame([], Storage::disk('local')->allFiles());
+    }
+
+    public function test_server_enquiry_is_validated_stored_and_emailed(): void
+    {
+        $this->get('/server-enquiry?service=server-migration')->assertOk()->assertSee('value="server-migration" selected', false);
+        $this->get('/server-enquiry?service[]=x')->assertOk();
+
+        $data = $this->payload(['service' => 'server-migration', 'provider' => 'Hostinger', 'environment' => 'Shared hosting',
+            'technology' => 'Laravel', 'problem' => 'Shared hosting limits block our queue workers.', 'urgency' => 'Within a month']);
+        $this->postJson('/server-enquiry', $data)->assertOk()->assertJson(['status' => 'sent', 'redirect' => route('thank-you')]);
+        Mail::assertSent(ContactSubmitted::class, fn ($m) => str_contains($m->envelope()->subject, 'New server enquiry')
+            && str_contains($m->data['message'], 'Hostinger') && $m->data['service_title'] === 'Server Migration Services');
+        $this->assertStringContainsString('server_enquiry', Storage::disk('local')->get('contact/submissions.jsonl'));
+
+        $this->postJson('/server-enquiry', $this->payload(['service' => 'custom-software-development', 'problem' => 'short']))
+            ->assertStatus(422)->assertJsonValidationErrors(['service', 'problem', 'urgency']);
     }
 }

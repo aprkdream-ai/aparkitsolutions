@@ -46,6 +46,12 @@
                     <ul class="check-list check-list--2">@foreach ($project['features'] as $f)<li><x-icon name="check-circle" /><span>{{ $f }}</span></li>@endforeach</ul>
                 </div>
             @endif
+            @if ($layers->count() > 1)
+                <div class="detail-section">
+                    <h2>Technical architecture</h2>
+                    <dl class="facts">@foreach ($layers as $layer => $items)<div><dt>{{ $layer }}</dt><dd>{{ $items->implode(', ') }}</dd></div>@endforeach</dl>
+                </div>
+            @endif
             @if (! empty($project['results']))
                 <div class="detail-section">
                     <h2>Results</h2>
@@ -63,7 +69,7 @@
                         <div><dt>Industry</dt><dd><a href="{{ route('industries.show', $industry['slug']) }}">{{ $industry['title'] }}</a></dd></div>
                     @endif
                     @if ($services->isNotEmpty())
-                        <div><dt>Services</dt><dd>@foreach ($services as $s)<a href="{{ route('services.show', $s['slug']) }}">{{ $s['title'] }}</a>@unless ($loop->last), @endunless @endforeach</dd></div>
+                        <div><dt>Services</dt><dd>@foreach ($services as $s)<a href="{{ service_url($s) }}">{{ $s['title'] }}</a>@unless ($loop->last), @endunless @endforeach</dd></div>
                     @endif
                     @if (! empty($project['tech']))
                         <div><dt>Technology</dt><dd><ul class="chips mt-0">@foreach ($project['tech'] as $t)<li class="chip">{{ $t }}</li>@endforeach</ul></dd></div>

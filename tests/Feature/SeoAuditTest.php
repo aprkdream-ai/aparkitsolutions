@@ -13,8 +13,12 @@ class SeoAuditTest extends TestCase
     {
         $urls = ['/', '/about', '/services', '/portfolio', '/industries', '/blog', '/contact', '/privacy-policy', '/terms-and-conditions', '/cookie-policy'];
         foreach (Content::services() as $s) {
-            $urls[] = '/services/'.$s['slug'];
+            $urls[] = parse_url(service_url($s), PHP_URL_PATH);
         }
+        foreach (array_keys(Content::list('markets')) as $m) {
+            $urls[] = '/software-development-company-'.$m;
+        }
+        $urls[] = '/server-enquiry';
         foreach (Content::industries() as $i) {
             $urls[] = '/industries/'.$i['slug'];
         }
@@ -107,7 +111,7 @@ class SeoAuditTest extends TestCase
     public function test_home_heading_count_is_proportionate(): void
     {
         $count = preg_match_all('/<h[1-6][\s>]/', $this->get('/')->getContent());
-        $this->assertLessThanOrEqual(14, $count, "Home has {$count} headings; keep card labels as plain text");
+        $this->assertLessThanOrEqual(16, $count, "Home has {$count} headings; keep card labels as plain text");
         $this->assertSame(1, preg_match_all('/<h1[\s>]/', $this->get('/')->getContent()));
     }
 

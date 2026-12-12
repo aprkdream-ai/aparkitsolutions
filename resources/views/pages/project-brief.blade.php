@@ -33,7 +33,7 @@
                 @endif
             </div>
 
-            <form class="form brief" method="POST" action="{{ route('project-brief.store') }}" novalidate data-loading data-ajax data-steps data-form-name="project_brief">
+            <form class="form brief" method="POST" action="{{ route('project-brief.store') }}" enctype="multipart/form-data" novalidate data-loading data-ajax data-steps data-form-name="project_brief">
                 @include('partials.form-guard')
 
                 <ol class="brief-progress" aria-label="Progress">
@@ -84,7 +84,14 @@
                         <x-field name="name" label="Name" required autocomplete="name" maxlength="100" data-msg="Please enter your name." />
                         <x-field name="email" label="Business email" type="email" required autocomplete="email" maxlength="150" data-msg="Please enter a valid email address." />
                     </div>
-                    <x-field name="company" label="Company name" autocomplete="organization" maxlength="150" />
+                    <div class="form-row">
+                        <x-field name="phone" label="Phone / WhatsApp" type="tel" autocomplete="tel" maxlength="30" />
+                        <x-field name="company" label="Company name" autocomplete="organization" maxlength="150" />
+                    </div>
+                    <div class="form-row">
+                        <x-field name="country" label="Country" autocomplete="country-name" maxlength="80" />
+                        <x-field name="existing_site" label="Existing website" inputmode="url" maxlength="200" />
+                    </div>
                     <div class="form-row">
                         <x-field name="budget" label="Estimated budget" type="select">
                             <option value="">Select a range</option>
@@ -96,6 +103,13 @@
                         </x-field>
                     </div>
                     <x-field name="requirements" label="Additional requirements" type="textarea" rows="3" maxlength="3000" />
+                    <div class="field">
+                        <label for="f-attachments">Attachments <span class="opt">(optional)</span></label>
+                        <input class="input" id="f-attachments" name="attachments[]" type="file" multiple data-max-files="3" data-max-mb="4" aria-describedby="f-attachments-hint"
+                            accept=".{{ str_replace(',', ',.', \App\Http\Requests\ProjectBriefRequest::FILE_TYPES) }}">
+                        <span class="field-hint" id="f-attachments-hint">Up to 3 files, 4 MB each: PDF, Word, Excel, text, or images.</span>
+                        @foreach (collect($errors->get('attachments*'))->flatten()->unique() as $message)<span class="field-error">{{ $message }}</span>@endforeach
+                    </div>
                     @include('partials.form-verify')
                     <div class="brief-nav">
                         <button class="btn btn--outline" type="button" data-step-back>Back</button>
@@ -119,6 +133,7 @@
             <div class="aside-card">
                 <h2>Prefer something quicker?</h2>
                 <ul class="aside-links">
+                    <li><a href="{{ route('server-enquiry') }}">Server or hosting enquiry <x-icon name="arrow-right" /></a></li>
                     <li><a href="{{ route('contact') }}">Send a short message <x-icon name="arrow-right" /></a></li>
                     @if ($contact['phone'])<li><a href="tel:{{ preg_replace('/[^0-9+]/', '', $contact['phone']) }}">Call {{ $contact['phone'] }} <x-icon name="phone" /></a></li>@endif
                     @if ($wa = whatsapp_url('Hello APARK IT Solutions, I would like to discuss a project.'))<li><a href="{{ $wa }}" target="_blank" rel="noopener">Chat on WhatsApp <x-icon name="whatsapp" /></a></li>@endif

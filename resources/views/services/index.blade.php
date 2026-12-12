@@ -1,18 +1,18 @@
 @extends('layouts.app')
 
 @section('content')
-<x-page-hero :seo="$seo" eyebrow="Services" title="Software engineering and automation services built around your goals"
-    lead="Whether you need a professional website, a custom business platform, or a smarter way to connect your systems, we deliver practical solutions with transparent communication and long-term support.">
+<x-page-hero :seo="$seo" eyebrow="Services" title="Services to build, deploy, and manage your software"
+    lead="Custom software and AI, servers and deployment, and the maintenance that keeps both dependable. Start with one, or bring us the whole job.">
     <div class="btn-row">
         <a class="btn btn--primary" href="{{ route('project-brief') }}">Get a Quote <x-icon name="arrow-right" class="icon-arrow" /></a>
         <a class="btn btn--outline" href="{{ route('portfolio.index') }}">See our work</a>
     </div>
     <x-slot:aside>
         <div class="glass">
-            <p class="glass-label">{{ $services->count() }} core services</p>
-            <ul class="icon-grid icon-grid--static">
-                @foreach ($services as $s)
-                    <li><x-icon :name="$s['icon']" />{{ \Illuminate\Support\Str::before($s['title'], ' &') }}</li>
+            <p class="glass-label">{{ $services->count() }} services in {{ $groups->count() }} areas</p>
+            <ul class="hero-links">
+                @foreach ($groups as $g)
+                    <li><a href="#{{ $g['slug'] }}"><x-icon :name="$g['items'][0]['icon']" />{{ $g['title'] }}</a></li>
                 @endforeach
             </ul>
         </div>
@@ -22,8 +22,9 @@
 <section class="section">
     <div class="container service-sections">
         @foreach ($groups as $group)
-            <div>
+            <div id="{{ $group['slug'] }}">
                 <div class="section-head">
+                    <p class="eyebrow">{{ $group['stage'] }}</p>
                     <h2>{{ $group['title'] }}</h2>
                     <p class="lead">{{ $group['text'] }}</p>
                 </div>
@@ -32,6 +33,10 @@
                         <x-service-card :service="$service" />
                     @endforeach
                 </div>
+                @if ($group['scope'])
+                    <p class="scope-label">Also covered</p>
+                    <ul class="chips">@foreach ($group['scope'] as $item)<li class="chip chip--mint">{{ $item }}</li>@endforeach</ul>
+                @endif
             </div>
         @endforeach
     </div>

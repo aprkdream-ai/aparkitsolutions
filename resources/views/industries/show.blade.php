@@ -10,7 +10,7 @@
                 <div><strong>{{ $projects->count() }} {{ \Illuminate\Support\Str::plural('project', $projects->count()) }} delivered</strong><span>in {{ $industry['title'] }}</span></div>
             </div>
             <p class="glass-label">Relevant services</p>
-            <ul class="hero-links">@foreach ($services as $s)<li><a href="{{ route('services.show', $s['slug']) }}"><x-icon :name="$s['icon']" />{{ $s['title'] }}</a></li>@endforeach</ul>
+            <ul class="hero-links">@foreach ($services as $s)<li><a href="{{ service_url($s) }}"><x-icon :name="$s['icon']" />{{ $s['title'] }}</a></li>@endforeach</ul>
         </div>
     </x-slot:aside>
 </x-page-hero>

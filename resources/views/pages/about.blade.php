@@ -15,7 +15,7 @@
         <div class="prose">
             <p class="eyebrow">Who we are</p>
             <h2 class="mt-0">Technology with a clear purpose</h2>
-            <p>Founded in 2024, we are a custom software engineering and business automation company focused on one question: <strong>what will genuinely move your business forward?</strong></p>
+            <p>Founded in 2024, we are a software development and IT infrastructure company focused on one question: <strong>what will genuinely move your business forward?</strong></p>
             <p>Sometimes the answer is a new website or application. Sometimes it is connecting the systems you already have, automating repetitive work, or simplifying an overcomplicated process. We take time to understand the problem before recommending a solution, and we build with quality, security, and long-term maintainability in mind.</p>
             <p>Our name reflects how we work: <strong>Ideas, Technology, Real Impact</strong>. We start with your ideas, apply the right technology, and measure success by the impact it has on your business.</p>
         </div>
@@ -34,7 +34,25 @@
     </div>
 </section>
 
-<section class="section section--off">
+<section class="section section--off" id="founder">
+    <div class="container split split--top">
+        <div class="prose">
+            <p class="eyebrow">Founder</p>
+            <h2 class="mt-0">Anil Prajapati, Founder &amp; Solution Architect</h2>
+            <p>Anil has more than 11 years of software development experience as a senior full-stack developer and solution architect, across PHP, Laravel, Node.js, and Python back ends and React and Next.js front ends.</p>
+            <p>That experience continues past the code. Anil also deploys applications, configures Linux servers, plans migrations, and traces production problems, which is why APARK offers development and infrastructure together.</p>
+            <p>As founder, Anil leads the architecture of client projects and is the person you speak with when a technical decision affects cost, time, or risk.</p>
+        </div>
+        <dl class="facts">
+            <div><dt>Software architecture</dt><dd>Multi-tenant SaaS, ERP and CRM systems, REST APIs, and real-time applications</dd></div>
+            <div><dt>Full-stack development</dt><dd>Laravel, CodeIgniter, Node.js, Python, React.js, and Next.js</dd></div>
+            <div><dt>Deployment and servers</dt><dd>Linux VPS, Plesk, Nginx, Apache, PM2, Docker, and AWS</dd></div>
+            <div><dt>AI and integrations</dt><dd>LLM integrations, OCR, n8n, payment gateways, and WhatsApp</dd></div>
+        </dl>
+    </div>
+</section>
+
+<section class="section">
     <div class="container">
         <div class="section-head center">
             <p class="eyebrow">Our values</p>
@@ -59,7 +77,7 @@
     </div>
 </section>
 
-<section class="section">
+<section class="section section--off">
     <div class="container split split--top">
         <div>
             <p class="eyebrow">Our approach</p>
@@ -76,10 +94,10 @@
         <div>
             <p class="eyebrow">Technical expertise</p>
             <h2>Capabilities across the stack</h2>
-            <p class="lead">From websites to multi-tenant platforms, we cover the full lifecycle: design, development, integration, deployment, and support.</p>
+            <p class="lead">As a team we cover the full lifecycle: design, development, integration, deployment, servers, and support.</p>
             <div class="icon-grid icon-grid--light mt-lg">
                 @foreach (\App\Support\Content::services() as $s)
-                    <a href="{{ route('services.show', $s['slug']) }}"><x-icon :name="$s['icon']" />{{ \Illuminate\Support\Str::before($s['title'], ' &') }}</a>
+                    <a href="{{ service_url($s) }}"><x-icon :name="$s['icon']" />{{ \Illuminate\Support\Str::before($s['title'], ' &') }}</a>
                 @endforeach
             </div>
         </div>
@@ -87,7 +105,7 @@
 </section>
 
 @if (! empty($team))
-<section class="section section--off">
+<section class="section">
     <div class="container">
         <div class="section-head center"><p class="eyebrow">Our team</p><h2>The people behind the work</h2></div>
         <div class="team-grid">
@@ -97,7 +115,7 @@
 </section>
 @endif
 
-<section class="section">
+<section class="section section--off">
     <div class="container">
         <div class="section-head center"><p class="eyebrow">Technology</p><h2>Our technology stack</h2><p class="lead">Proven tools chosen for reliability, security, and long-term maintainability.</p></div>
         @include('partials.tech', ['tech' => $tech])

@@ -75,6 +75,15 @@ return [
             'website-ecommerce' => ['label' => 'Website or e-commerce', 'service' => 'website-design-development'],
             'other' => ['label' => 'Other / not sure', 'service' => null],
         ],
+        // Booking page (Google Calendar, Calendly, ...). "Book a call" links stay hidden while empty.
+        'meeting_url' => env('CONTACT_MEETING_URL'),
+        // Server enquiry form (/server-enquiry)
+        'server' => [
+            'providers' => ['Hostinger', 'AWS', 'DigitalOcean', 'Other provider', 'No server yet / not sure'],
+            'environments' => ['Shared hosting', 'VPS', 'Cloud server', 'Dedicated server', 'Not sure'],
+            'systems' => ['Ubuntu / Debian', 'AlmaLinux / Rocky / CentOS', 'Windows Server', 'Not sure'],
+            'urgency' => ['Site or application is down', 'Within a few days', 'Within a month', 'Just planning'],
+        ],
         'timelines' => [
             'As soon as possible',
             'Within 1–3 months',
@@ -89,6 +98,11 @@ return [
     // Google Analytics 4 measurement ID (loaded only when the site is indexable, i.e. production)
     'analytics' => [
         'ga4' => env('GA_MEASUREMENT_ID'),
+        // Google Ads tag ("AW-123") and lead conversion label; both empty until a campaign exists.
+        'ads_id' => env('GOOGLE_ADS_ID'),
+        'ads_lead_label' => env('GOOGLE_ADS_LEAD_LABEL'),
+        // Ask before loading any Google tag (needed for UK/EU visitors).
+        'require_consent' => (bool) env('ANALYTICS_REQUIRE_CONSENT', true),
     ],
 
     'social' => array_filter([
@@ -102,8 +116,8 @@ return [
 
     'seo' => [
         'title_separator' => ' | ',
-        'default_title' => 'Custom Software Development in India | APARK IT Solutions',
-        'default_description' => 'APARK IT Solutions builds custom software, ERP/CRM platforms, SaaS products, web and mobile applications, and AI-powered business automation solutions.',
+        'default_title' => 'Custom Software Development & VPS Management | APARK',
+        'default_description' => 'APARK IT Solutions builds custom software, SaaS, ERP/CRM, and AI automation, deploys it on VPS and cloud servers, and maintains it for growing businesses.',
         'default_image' => 'assets/img/og-default.png',
         'twitter_handle' => env('SEO_TWITTER_HANDLE'),
         'google_verification' => env('SEO_GOOGLE_VERIFICATION'),
@@ -121,6 +135,9 @@ return [
             ],
         ],
     ],
+
+    // Services listed in the footer
+    'footer_services' => ['custom-software-development', 'saas-product-development', 'erp-crm-solutions', 'ai-integration-automation', 'server-management', 'devops-services'],
 
     'nav' => [
         ['label' => 'Services', 'route' => 'services.index'],

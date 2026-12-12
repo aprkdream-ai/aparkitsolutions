@@ -129,10 +129,10 @@
     var showErrors = function (errors) {
       var first = null;
       Object.keys(errors || {}).forEach(function (name) {
-        var el = ajaxForm.querySelector('[name="' + name + '"]');
+        var el = ajaxForm.querySelector('[name="' + name + '"]') || ajaxForm.querySelector('[name="' + name.split('.')[0] + '[]"]');
         if (!el || el.type === 'hidden') return;
         var field = el.closest('.field') || el.parentNode, msg = document.createElement('span');
-        msg.className = 'field-error'; msg.id = 'f-' + name + '-error'; msg.textContent = errors[name][0];
+        msg.className = 'field-error'; msg.id = 'f-' + name.replace('.', '-') + '-error'; msg.textContent = errors[name][0];
         field.appendChild(msg);
         el.setAttribute('aria-invalid', 'true');
         el.setAttribute('aria-describedby', ((el.getAttribute('aria-describedby') || '') + ' ' + msg.id).trim());
@@ -199,6 +199,16 @@
       show(firstInvalid ? stepOf(firstInvalid) : 0, false);
     }
 
+    // Attachments: check count and size before uploading (the server checks again).
+    var fileInput = ajaxForm.querySelector('input[type="file"][data-max-mb]');
+    if (fileInput) fileInput.addEventListener('change', function () {
+      var mb = +fileInput.getAttribute('data-max-mb'), max = +fileInput.getAttribute('data-max-files'), files = Array.prototype.slice.call(fileInput.files);
+      clearErrors();
+      var problem = files.length > max ? 'Please attach no more than ' + max + ' files.'
+        : files.some(function (f) { return f.size > mb * 1048576; }) ? 'Each file must be ' + mb + ' MB or smaller.' : '';
+      if (problem) { fileInput.value = ''; showErrors({ attachments: [problem] }); }
+    });
+
     ajaxForm.addEventListener('submit', function (e) {
       e.preventDefault();
       if (submitBtn.disabled) return;
@@ -214,14 +224,20 @@
             ajaxForm.reset();
             if (stepper) ajaxForm.hidden = true;
             showAlert('success', d.title, ' ' + d.message);
+            // Move to the thank-you page once the conversion is sent, or after a second at most.
+            var left = false, leave = function () { if (!left && d.redirect) { left = true; window.location.assign(d.redirect); } };
             if (window.gtag) {
-              window.gtag('event', 'generate_lead', { form: ajaxForm.getAttribute('data-form-name') || 'contact' });
               if (stepper) window.gtag('event', 'project_brief_complete');
-            }
+              if (window.adsLead) window.gtag('event', 'conversion', { send_to: window.adsLead });
+              window.gtag('event', 'generate_lead', { form: ajaxForm.getAttribute('data-form-name') || 'contact', event_callback: leave });
+              setTimeout(leave, 1000);
+            } else leave();
           } else if (res.code === 422) {
             var first = showErrors(d.errors), n = Object.keys(d.errors || {}).length;
             showAlert('error', 'Please check the highlighted fields.', ' ' + (n === 1 ? 'One field needs' : n + ' fields need') + ' your attention.');
             if (first) { if (stepper) stepper.reveal(first); first.focus({ preventScroll: false }); }
+          } else if (res.code === 413) {
+            showAlert('error', 'The attachments are too large.', ' Please send smaller files, or email them to us.');
           } else if (res.code === 429) {
             showAlert('error', 'Too many attempts.', ' Please wait a few minutes and try again.');
           } else if (res.code === 419) {
@@ -251,5 +267,7 @@
     var href = a.getAttribute('href'), area = a.closest('header') ? 'header' : a.closest('footer') ? 'footer' : 'page';
     if (href.indexOf('tel:') === 0) window.gtag('event', 'click_to_call', { link_area: area });
     else if (href.indexOf('https://wa.me/') === 0) window.gtag('event', 'whatsapp_click', { link_area: area });
+    else if (href.indexOf('mailto:') === 0) window.gtag('event', 'email_click', { link_area: area });
+    else if (a.hasAttribute('data-meeting')) window.gtag('event', 'meeting_click', { link_area: area });
   });
 })();

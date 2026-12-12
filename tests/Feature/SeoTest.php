@@ -38,7 +38,12 @@ class SeoTest extends TestCase
         $res = $this->get('/');
         $res->assertSee('data-ga4="G-TEST123"', false);
         $this->assertStringContainsString('https://www.googletagmanager.com', $res->headers->get('Content-Security-Policy'));
+        $res->assertSee('data-consent=', false);
         $this->get('/cookie-policy')->assertSee('_ga');
+        $this->assertStringNotContainsString('doubleclick', $res->headers->get('Content-Security-Policy'));
+        config(['site.analytics.ads_id' => 'AW-1']);
+        $this->assertStringContainsString('doubleclick', $this->get('/')->headers->get('Content-Security-Policy'));
+        config(['site.analytics.ads_id' => null]);
 
         config(['site.indexable' => false]);
         $this->get('/')->assertDontSee('data-ga4', false);

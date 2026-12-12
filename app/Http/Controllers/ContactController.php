@@ -20,9 +20,7 @@ class ContactController extends Controller
     /** Minimum seconds between rendering the form and submitting it (bots submit instantly). */
     public const MIN_FILL_SECONDS = 3;
 
-    /** Where the no-JS fallback returns to, and the confirmation shown after a successful submission. */
-    protected string $returnRoute = 'contact';
-
+    /** Confirmation shown by the AJAX response before the browser moves to the thank-you page. */
     protected string $sentTitle = 'Thank you, your message has been sent.';
 
     protected string $sentMessage = 'We have received your enquiry and will get back to you as soon as possible.';
@@ -113,11 +111,12 @@ class ContactController extends Controller
                 'message' => $status === 'sent'
                     ? $this->sentMessage
                     : 'Please try again in a few minutes'.($email ? ' or email us at '.$email : '').'.',
+                'redirect' => $status === 'sent' ? route('thank-you') : null,
                 'captcha' => ['question' => $captcha['question'], 'token' => $captcha['token']],
             ], $status === 'sent' ? 200 : 503);
         }
 
-        $redirect = $status === 'sent' ? redirect()->route($this->returnRoute) : back()->withInput();
+        $redirect = $status === 'sent' ? redirect()->route('thank-you') : back()->withInput();
 
         return $redirect->with('contact_status', $status);
     }

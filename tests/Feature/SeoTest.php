@@ -40,9 +40,14 @@ class SeoTest extends TestCase
         $this->assertStringContainsString('https://www.googletagmanager.com', $res->headers->get('Content-Security-Policy'));
         $res->assertSee('data-consent=', false);
         $this->get('/cookie-policy')->assertSee('_ga');
-        $this->assertStringNotContainsString('doubleclick', $res->headers->get('Content-Security-Policy'));
+        // GA4 sends its hits to these exact hosts; *.analytics.google.com does not cover analytics.google.com.
+        preg_match('/connect-src ([^;]+)/', $res->headers->get('Content-Security-Policy'), $connect);
+        foreach (['https://analytics.google.com', 'https://www.google.com', 'https://stats.g.doubleclick.net'] as $host) {
+            $this->assertContains($host, explode(' ', $connect[1]));
+        }
+        $this->assertStringNotContainsString('googleads.g.doubleclick', $res->headers->get('Content-Security-Policy'));
         config(['site.analytics.ads_id' => 'AW-1']);
-        $this->assertStringContainsString('doubleclick', $this->get('/')->headers->get('Content-Security-Policy'));
+        $this->assertStringContainsString('googleads.g.doubleclick', $this->get('/')->headers->get('Content-Security-Policy'));
         config(['site.analytics.ads_id' => null]);
 
         config(['site.indexable' => false]);

@@ -68,7 +68,9 @@ Owner review of "Build, Deploy, Manage" below (live since 2026-12-12).
 - Home order: hero (inline SVG diagram, no image) → company overview → challenges → grouped services → industries → case studies → approach → technology → why APARK → testimonials (hidden while empty) → insights → FAQ → CTA. Marquee, float cards, and highlights strip removed
 - New `/solutions` (`content/solutions.php`): challenges mapped to services and real projects; `#slug` anchors link from home and service pages. Service grouping is in `content/service-groups.php`
 - New `/project-brief` (`ProjectBriefController`, `ProjectBriefRequest`): 3 steps, all in the HTML so it works without JS. Reuses captcha, honeypot, timing check, rate limit, backup, and mail. `/contact` is unchanged as the simple alternative. `?service=` and `?industry=` prefill it
-- GA events: `generate_lead` (`form`: contact or project_brief), `project_brief_complete`, `click_to_call`, `whatsapp_click`. No form data is sent. Mark them as key events in GA4
+- GA events, sent only after the server confirms a form: `generate_lead` (`form`: contact, server_enquiry, project_brief) plus one of `contact_form_submit`, `server_enquiry_submit`, `project_brief_submit`. Clicks: `click_to_call`, `whatsapp_click`, `email_click`, `meeting_click`. No form data is sent
+- Google Ads "Contact Us" imports the GA4 created event `ads_conversion_Contact_Us_1`. Its GA4 rule must be `event_name = generate_lead` with no `page_path` condition (it was `page_view` on `/contact`, so it counted visits). Don't also import `generate_lead` or set `GOOGLE_ADS_LEAD_LABEL`: leads would count twice
+- CSP `connect-src` needs `analytics.google.com`, `www.google.com`, and `stats.g.doubleclick.net`; without them GA4 received nothing
 - `partials.process` now shows the six discovery-first stages site-wide
 - 2 new articles; `challenge`/`solution` added to 7 featured projects, restating their documented overview and features only
 

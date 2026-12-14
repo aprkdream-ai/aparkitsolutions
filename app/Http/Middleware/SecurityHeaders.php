@@ -19,10 +19,10 @@ class SecurityHeaders
         $h->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
         $ads = (bool) config('site.analytics.ads_id');
         $ga = config('site.analytics.ga4') || $ads ? ' https://www.googletagmanager.com' : '';
-        $gaConnect = $ga ? ' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com' : '';
+        $gaConnect = $ga ? ' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://stats.g.doubleclick.net' : '';
         if ($ads) {
             $ga .= ' https://www.googleadservices.com https://googleads.g.doubleclick.net';
-            $gaConnect .= ' https://www.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com';
+            $gaConnect .= ' https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com';
         }
 
         $h->set('Content-Security-Policy', implode('; ', [

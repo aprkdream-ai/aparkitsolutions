@@ -243,9 +243,11 @@
             // Move to the thank-you page once the conversion is sent, or after a second at most.
             var left = false, leave = function () { if (!left && d.redirect) { left = true; window.location.assign(d.redirect); } };
             if (window.gtag) {
-              if (stepper) window.gtag('event', 'project_brief_complete');
+              // One event per form for reports; generate_lead is the only one that counts as a conversion.
+              var formName = ajaxForm.getAttribute('data-form-name') || 'contact';
+              window.gtag('event', { project_brief: 'project_brief_submit', server_enquiry: 'server_enquiry_submit' }[formName] || 'contact_form_submit');
               if (window.adsLead) window.gtag('event', 'conversion', { send_to: window.adsLead });
-              window.gtag('event', 'generate_lead', { form: ajaxForm.getAttribute('data-form-name') || 'contact', event_callback: leave });
+              window.gtag('event', 'generate_lead', { form: formName, event_callback: leave });
               setTimeout(leave, 1000);
             } else leave();
           } else if (res.code === 422) {

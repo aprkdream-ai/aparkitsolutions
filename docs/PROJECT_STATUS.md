@@ -3,7 +3,7 @@
 _Last updated: 2026-12-12_
 
 ## Stage
-Live on Hostinger (aparkitsolutions.com, PHP 8.3, behind the Hostinger CDN, SSL active). **Last deployed 2026-12-14** (commit 7e2a460: home, founder, portfolio, and enquiry improvements); smoke tests passed. Server layout: release unpacked in `domains/aparkitsolutions.com/public_html` (root `.htaccess` rewrites to `public/`); the server `.env` is kept; rollback copy in `domains/aparkitsolutions.com/previous-20261214` plus the database dump `db-20261214.sql`.
+Live on Hostinger (aparkitsolutions.com, PHP 8.3, behind the Hostinger CDN, SSL active). **Last deployed 2026-12-14** (commit 7e2a460: home, founder, portfolio, and enquiry improvements); smoke tests passed. Server layout: release unpacked in `domains/aparkitsolutions.com/public_html` (root `.htaccess` rewrites to `public/`); the server `.env` is kept; the 2026-12-14 rollback copy was removed at the owner's request, so roll back by deploying an earlier git commit.
 
 ## Done
 - Laravel 13 site, no database or Node; all pages (home, about, 11 services, portfolio, 9 industries, blog, contact, legal, errors)

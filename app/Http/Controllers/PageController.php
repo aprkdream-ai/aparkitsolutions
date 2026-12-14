@@ -32,6 +32,7 @@ class PageController extends Controller
             'faqs' => Content::list('faqs'),
             'testimonials' => Content::list('testimonials'),
             'posts' => Content::posts()->take(3),
+            'markets' => collect(Content::list('markets')),
         ]);
     }
 
@@ -54,7 +55,15 @@ class PageController extends Controller
                 txt('seo.about-us-software-development-team'),
                 txt('seo.learn-about-apark-it-solutions-founder'),
                 ['breadcrumbs' => ['About' => null]]
-            )->schema(Seo::organization()),
+            )->schema(Seo::organization())->schema([
+                '@type' => 'Person',
+                '@id' => route('about').'#founder',
+                'name' => 'Anil Prajapati',
+                'jobTitle' => 'Founder & Solution Architect',
+                'image' => asset('assets/img/team/anil-prajapati.webp'),
+                'worksFor' => ['@id' => url('/').'#organization'],
+                'knowsAbout' => ['Full stack development', 'Solution architecture', 'Laravel', 'Node.js', 'Python', 'ERP', 'CRM', 'SaaS', 'Server management', 'Cloud deployment', 'DevOps', 'AI integration'],
+            ]),
             'tech' => Content::list('tech'),
             'team' => Content::list('team'),
         ]);

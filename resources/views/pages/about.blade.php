@@ -43,12 +43,27 @@
             <p>{{ txt('about.that-experience-continues-past-the-code') }}</p>
             <p>{{ txt('about.as-founder-anil-leads-the-architecture') }}</p>
         </div>
-        <dl class="facts">
-            <div><dt>{{ txt('about.software-architecture') }}</dt><dd>{{ txt('about.multi-tenant-saas-erp-and-crm') }}</dd></div>
-            <div><dt>{{ txt('about.full-stack-development') }}</dt><dd>{{ txt('about.laravel-codeigniter-node-js-python-react') }}</dd></div>
-            <div><dt>{{ txt('about.deployment-and-servers') }}</dt><dd>{{ txt('about.linux-vps-plesk-nginx-apache-pm2') }}</dd></div>
-            <div><dt>{{ txt('about.ai-and-integrations') }}</dt><dd>{{ txt('about.llm-integrations-ocr-n8n-payment-gateways') }}</dd></div>
-        </dl>
+        <div>
+            <div class="founder-card">
+                <img src="{{ asset('assets/img/team/anil-prajapati.webp') }}" alt="{{ txt('about.anil-photo-alt') }}" width="600" height="600" loading="lazy" decoding="async">
+                <dl>
+                    <div><dt>{{ txt('about.founder-years-text') }}</dt><dd>{{ txt('about.founder-years') }}</dd></div>
+                    <div><dt>{{ txt('about.company-year-text') }}</dt><dd>{{ txt('about.company-year') }}</dd></div>
+                </dl>
+            </div>
+            <dl class="facts">
+                @foreach ([
+                    ['about.full-stack-development', 'about.laravel-codeigniter-node-js-python-react'],
+                    ['about.software-architecture', 'about.architecture-text'],
+                    ['about.erp-crm-saas', 'about.erp-crm-saas-text'],
+                    ['about.server-management', 'about.server-management-text'],
+                    ['about.cloud-devops', 'about.cloud-devops-text'],
+                    ['about.ai-and-integrations', 'about.llm-integrations-ocr-n8n-payment-gateways'],
+                ] as [$area, $detail])
+                    <div><dt>{{ txt($area) }}</dt><dd>{{ txt($detail) }}</dd></div>
+                @endforeach
+            </dl>
+        </div>
     </div>
 </section>
 

@@ -769,6 +769,29 @@ select.input { appearance: none; background-image: url("data:image/svg+xml,%3Csv
 .outcome .service-group .service-group-title { font-size: 1rem; }
 .infra-visual { max-width: 600px; width: 100%; margin-inline: auto; }
 .infra-art { display: block; width: 100%; height: auto; }
+.infra-links { list-style: none; margin: clamp(2rem, 1.5rem + 2vw, 3.25rem) 0 0; padding: 0; display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); }
+@media (min-width: 992px) { .infra-links { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.infra-links li { position: relative; display: flex; gap: .875rem; padding-top: 1.25rem; border-top: 1px solid var(--line-strong); }
+.infra-links .icon { width: 24px; height: 24px; flex: none; color: var(--teal); }
+.infra-links .infra-title { font-family: var(--font-head); font-weight: 700; margin: 0 0 .25rem; font-size: 1.0625rem; }
+.infra-title a { color: var(--navy); text-decoration: none; }
+.infra-title a::after { content: ""; position: absolute; inset: 0; }
+.infra-links li:hover .infra-title a { color: var(--teal); text-decoration: underline; }
+.infra-links p { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
+.markets { padding-block: 2rem; border-block: 1px solid var(--line); }
+.markets .container { display: grid; gap: 1.25rem 3rem; align-items: center; }
+.markets .markets-title { font-family: var(--font-head); font-weight: 700; color: var(--navy); margin: 0 0 .25rem; font-size: 1.25rem; }
+.markets p { margin: 0; color: var(--muted); font-size: var(--fs-sm); }
+.markets .chips { margin: 0; }
+.markets a.chip { text-decoration: none; padding-block: .5rem; }
+.markets a.chip:hover { color: var(--teal); text-decoration: underline; }
+@media (min-width: 992px) { .markets .container { grid-template-columns: 1fr 1.5fr; } }
+.founder-card { display: flex; gap: 1.5rem; align-items: center; margin-bottom: 1.5rem; }
+.founder-card img { width: clamp(112px, 30%, 168px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); flex: none; }
+.founder-card dl { margin: 0; display: grid; gap: 1rem; }
+.founder-card dl div { display: flex; flex-direction: column-reverse; }
+.founder-card dt { color: var(--muted); font-size: var(--fs-sm); }
+.founder-card dd { margin: 0; font: 800 1.5rem/1.2 var(--font-head); color: var(--navy); }
 .scope { display: grid; gap: 1.75rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 .scope > div { border-top: 2px solid var(--teal); padding-top: 1rem; }
 .scope h3 { font-size: 1.0625rem; margin: 0 0 .625rem; }

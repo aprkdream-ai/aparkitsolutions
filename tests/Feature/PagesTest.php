@@ -210,4 +210,22 @@ class PagesTest extends TestCase
             ->assertHeaderMissing('X-Powered-By');
         $this->assertStringContainsString("script-src 'self'", $this->get('/')->headers->get('Content-Security-Policy'));
     }
+
+    public function test_home_links_to_server_services_and_every_country_page(): void
+    {
+        $home = $this->get('/')->assertOk();
+        foreach (['server-management', 'vps-server-setup', 'laravel-deployment', 'server-migration', 'server-maintenance'] as $slug) {
+            $home->assertSee('href="'.url($slug).'"', false);
+        }
+        foreach (['india', 'usa', 'uk', 'australia', 'uae'] as $market) {
+            $home->assertSee('href="'.route('market', $market).'"', false);
+        }
+        $this->get('/server-management')->assertSee('id="scope"', false);
+    }
+
+    public function test_about_separates_founder_experience_from_company_age(): void
+    {
+        $this->get('/about')->assertOk()->assertSee('11+ years')->assertSee('The year Anil founded APARK IT Solutions')
+            ->assertSee('"@type":"Person"', false)->assertSee('anil-prajapati.webp', false);
+    }
 }

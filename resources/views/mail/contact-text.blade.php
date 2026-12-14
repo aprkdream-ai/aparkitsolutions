@@ -17,6 +17,8 @@ Email: {{ $data['email'] }}
 @endif
 @if (! empty($data['timeline']))Timeline: {{ $data['timeline'] }}
 @endif
+@if (! empty($data['source']))Source: {{ $data['source'] }}
+@endif
 
 Message:
 {{ $data['message'] }}

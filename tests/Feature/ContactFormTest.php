@@ -7,6 +7,7 @@ use App\Mail\ContactAcknowledgement;
 use App\Mail\ContactSubmitted;
 use App\Support\Captcha;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Storage;
@@ -156,7 +157,7 @@ class ContactFormTest extends TestCase
     {
         $c = $this->captcha();
         $this->travel(Captcha::MAX_AGE + 60)->seconds();
-        $this->submit($c + ['form_token' => \Illuminate\Support\Facades\Crypt::encryptString((string) (now()->timestamp - 30))])->assertSessionHasErrors('captcha');
+        $this->submit($c + ['form_token' => Crypt::encryptString((string) (now()->timestamp - 30))])->assertSessionHasErrors('captcha');
     }
 
     public function test_answer_input_is_normalised(): void
@@ -243,5 +244,37 @@ class ContactFormTest extends TestCase
     {
         $this->app['env'] = 'production';
         $this->withMiddleware()->post('/contact', $this->payload())->assertStatus(419);
+    }
+
+    public function test_lead_source_is_kept_and_never_blocks_the_enquiry(): void
+    {
+        $this->submit(['source' => "source: google, from google.com\r\nBcc: x@example.org ".str_repeat('a', 500)])->assertRedirect('/thank-you');
+        Mail::assertSent(ContactSubmitted::class, fn (ContactSubmitted $m) => str_starts_with($m->data['source'], 'source: google, from google.com Bcc') && mb_strlen($m->data['source']) === 300 && str_contains($m->render(), 'source: google'));
+
+        $this->submit(['source' => ['x']])->assertRedirect('/thank-you');
+    }
+
+    public function test_enquiry_is_sent_to_the_crm_only_when_configured(): void
+    {
+        Http::fake();
+        $this->submit();
+        Http::assertNothingSent();
+
+        config(['site.contact.crm_webhook' => 'http://crm.example.test/hook']);
+        $this->submit();
+        Http::assertNothingSent();
+
+        config(['site.contact.crm_webhook' => 'https://crm.example.test/hook', 'site.contact.crm_secret' => 'key']);
+        $this->submit();
+        Http::assertSent(fn ($r) => $r['email'] === 'jane@example.org' && $r['form'] === 'contact' && ! isset($r['attachments'], $r['captcha'])
+            && $r->header('X-Signature')[0] === hash_hmac('sha256', $r->body(), 'key'));
+    }
+
+    public function test_crm_failure_does_not_affect_the_visitor(): void
+    {
+        Http::fake(['*' => Http::response('', 500)]);
+        config(['site.contact.crm_webhook' => 'https://crm.example.test/hook']);
+        $this->submit()->assertRedirect('/thank-you');
+        Mail::assertSent(ContactSubmitted::class);
     }
 }

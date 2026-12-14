@@ -21,7 +21,7 @@
             <button class="btn btn--wide">Save</button>
         </form>
         <div class="card"><h2>Details</h2><dl class="facts">
-            @foreach (['Email' => $e->email, 'Phone' => $d['phone'] ?? null, 'Company' => $d['company'] ?? null, 'Country' => $d['country'] ?? null, 'Website' => $d['existing_site'] ?? null, 'Service' => $d['service_title'] ?? null, 'Industry' => $d['industry_title'] ?? null, 'Budget' => $d['budget'] ?? null, 'Timeline' => $d['timeline'] ?? null, 'Urgency' => $d['urgency'] ?? null] as $l => $v)
+            @foreach (['Email' => $e->email, 'Phone' => $d['phone'] ?? null, 'Company' => $d['company'] ?? null, 'Country' => $d['country'] ?? null, 'Website' => $d['existing_site'] ?? null, 'Service' => $d['service_title'] ?? null, 'Industry' => $d['industry_title'] ?? null, 'Budget' => $d['budget'] ?? null, 'Timeline' => $d['timeline'] ?? null, 'Urgency' => $d['urgency'] ?? null, 'Source' => $d['source'] ?? null] as $l => $v)
                 @if ($v)<div><dt>{{ $l }}</dt><dd>{{ $v }}</dd></div>@endif
             @endforeach
         </dl></div>

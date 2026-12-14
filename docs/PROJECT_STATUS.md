@@ -126,3 +126,10 @@ The host rewrites into `/public`, so `/public/*` served an indexable, self-canon
 - Local site uses XAMPP MySQL, database `aparkitsolutions`; the old `database/database.sqlite` is only a backup
 - Removed: unused dev packages (faker, pail), empty seeder/factory, `config/services.php`, `.npmrc`, unused logo file and CSS. Admin CSS is now minified too
 - The release zip no longer contains docs, scripts, test leftovers, or logs
+
+## Final improvements (2026-12-13, NOT deployed)
+- Home: six server services under the infrastructure section, CTA to /server-management, links to the five country pages
+- About: founder photo, skills by area, and "11+ years" (personal) kept apart from 2024 (company); Person schema
+- Portfolio: challenge and solution for 16 more projects, restating documented facts only. The migration fills empty fields only
+- Enquiries: lead source (remembered between pages only after cookie consent) in email, admin, and CSV; optional CRM webhook (`CRM_WEBHOOK_URL`, off by default)
+- 117 tests; URLs, titles, descriptions, and canonicals unchanged on all 111 pages

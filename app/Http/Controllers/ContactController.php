@@ -11,10 +11,13 @@ use App\Support\Cms;
 use App\Support\Content;
 use App\Support\Seo;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Throwable;
 
 class ContactController extends Controller
@@ -69,6 +72,13 @@ class ContactController extends Controller
     /** Stores the enquiry, emails the team, and queues the visitor's confirmation. */
     protected function deliver(Request $request, array $data)
     {
+        // How the visitor found us, filled in by app.js. Informational only, so it never blocks an enquiry.
+        $source = $request->input('source');
+        $source = is_string($source) ? Str::limit(trim(preg_replace('/[\x00-\x1F\x7F]+/', ' ', $source)), 300, '') : '';
+        if ($source !== '') {
+            $data['source'] = $source;
+        }
+
         $this->storeBackup($data, $request);
 
         $recipient = config('site.contact.recipient');
@@ -86,6 +96,10 @@ class ContactController extends Controller
             }
         }
 
+        if (config('site.contact.crm_webhook')) {
+            defer(fn () => $this->sendToCrm($data));
+        }
+
         // Confirmation to the visitor, sent after the response so the form stays fast.
         if (config('site.contact.autoreply')) {
             defer(function () use ($data) {
@@ -98,6 +112,26 @@ class ContactController extends Controller
         }
 
         return $this->respond($request, 'sent');
+    }
+
+    /** Posts the enquiry to a CRM or automation tool (n8n, Zapier, HubSpot workflow...). Files are never sent. */
+    protected function sendToCrm(array $data): void
+    {
+        $url = config('site.contact.crm_webhook');
+        if (! str_starts_with($url, 'https://')) {
+            Log::warning('CRM webhook skipped: the address must start with https://');
+
+            return;
+        }
+        $payload = json_encode(Arr::except($data, 'attachments') + ['form' => 'contact', 'submitted_at' => now()->toIso8601String()], JSON_UNESCAPED_UNICODE);
+        $secret = (string) config('site.contact.crm_secret');
+        try {
+            Http::timeout(8)->withBody($payload, 'application/json')
+                ->withHeaders($secret === '' ? [] : ['X-Signature' => hash_hmac('sha256', $payload, $secret)])
+                ->post($url)->throw();
+        } catch (Throwable $e) {
+            Log::warning('CRM webhook failed: '.class_basename($e).' '.$e->getCode()); // the message may contain the private address
+        }
     }
 
     /** JSON for AJAX submissions (with a fresh captcha); redirect + flash for the no-JS fallback. */

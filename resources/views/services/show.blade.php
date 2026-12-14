@@ -36,7 +36,7 @@
             @endif
 
             @if (! empty($service['scope']))
-                <div class="detail-section">
+                <div class="detail-section" id="scope">
                     <h2>{{ txt('services.what-we-can-do') }}</h2>
                     <div class="scope">
                         @foreach ($service['scope'] as $heading => $items)

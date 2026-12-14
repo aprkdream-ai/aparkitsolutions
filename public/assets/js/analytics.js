@@ -53,7 +53,7 @@
       b.addEventListener('click', function () {
         var before = read();
         save(c[1]); box.remove();
-        if (c[1] === 'granted') start();
+        if (c[1] === 'granted') { start(); if (window.aparkSource) window.aparkSource(); }
         else if (before === 'granted' || window.gtag) {
           // Withdrawn: remove Google's cookies and reload without the tag.
           document.cookie.split(';').forEach(function (k) {

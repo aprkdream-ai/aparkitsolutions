@@ -59,6 +59,9 @@ return [
         ],
         'recipient' => env('CONTACT_RECIPIENT', env('CONTACT_EMAIL')),
         'store_submissions' => (bool) env('CONTACT_STORE_SUBMISSIONS', true),
+        // Optional: every enquiry is also posted as JSON to this https address (n8n, Zapier, CRM). With a secret, X-Signature holds its HMAC-SHA256.
+        'crm_webhook' => env('CRM_WEBHOOK_URL'),
+        'crm_secret' => env('CRM_WEBHOOK_SECRET'),
         // Send a confirmation email to the person who submitted the form
         'autoreply' => (bool) env('CONTACT_AUTOREPLY', true),
         'budgets' => [

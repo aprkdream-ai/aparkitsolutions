@@ -62,6 +62,22 @@
     });
   }
 
+  // Lead source for enquiry forms. It is remembered between pages only after analytics cookies are accepted.
+  var leadSource = function () {
+    var get = function (s, k) { try { return s.getItem(k); } catch (e) { return null; } };
+    var q = new URLSearchParams(location.search), parts = [], ref = '';
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (q.get(k)) parts.push(k.slice(4) + ': ' + q.get(k).slice(0, 60)); });
+    if (q.get('gclid')) parts.push('Google Ads click');
+    try { ref = new URL(document.referrer).hostname; } catch (e) { /* no referrer */ }
+    if (ref && ref !== location.hostname) parts.push('from ' + ref);
+    var now = parts.length ? parts.concat('landed on ' + location.pathname).join(', ') : '';
+    var ok = get(window.localStorage, 'apark-consent') === 'granted', kept = ok && get(window.sessionStorage, 'apark-source');
+    if (ok && !kept && now) { try { sessionStorage.setItem('apark-source', now); } catch (e) { /* storage blocked */ } }
+    document.querySelectorAll('[data-source]').forEach(function (i) { i.value = kept || now; });
+  };
+  window.aparkSource = leadSource;
+  leadSource();
+
   // Forms: loading state and double-submit prevention
   document.querySelectorAll('form[data-loading]').forEach(function (form) {
     form.addEventListener('submit', function () {

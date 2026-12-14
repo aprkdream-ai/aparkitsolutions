@@ -71,10 +71,10 @@ class EnquiryController extends Controller
             fwrite($out, "\xEF\xBB\xBF"); // Excel reads UTF-8 correctly
             // A leading = + - @ would run as a formula in a spreadsheet.
             $safe = fn ($v) => preg_match('/^[=+\-@\t\r]/', (string) $v) ? "'".$v : (string) $v;
-            fputcsv($out, ['Date', 'Form', 'Status', 'Name', 'Email', 'Phone', 'Company', 'Country', 'Service', 'Budget', 'Timeline', 'Urgency', 'Message', 'Note'], escape: '');
+            fputcsv($out, ['Date', 'Form', 'Status', 'Name', 'Email', 'Phone', 'Company', 'Country', 'Service', 'Budget', 'Timeline', 'Urgency', 'Source', 'Message', 'Note'], escape: '');
             foreach ($rows as $e) {
                 $d = $e->data;
-                fputcsv($out, array_map($safe, [$e->created_at, Enquiry::FORMS[$e->form] ?? $e->form, $e->status, $e->name, $e->email, $d['phone'] ?? '', $d['company'] ?? '', $d['country'] ?? '', $d['service_title'] ?? '', $d['budget'] ?? '', $d['timeline'] ?? '', $d['urgency'] ?? '', $d['message'] ?? '', $e->note]), escape: '');
+                fputcsv($out, array_map($safe, [$e->created_at, Enquiry::FORMS[$e->form] ?? $e->form, $e->status, $e->name, $e->email, $d['phone'] ?? '', $d['company'] ?? '', $d['country'] ?? '', $d['service_title'] ?? '', $d['budget'] ?? '', $d['timeline'] ?? '', $d['urgency'] ?? '', $d['source'] ?? '', $d['message'] ?? '', $e->note]), escape: '');
             }
             fclose($out);
         }, 'enquiries-'.now()->format('Y-m-d').'.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);

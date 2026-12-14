@@ -102,12 +102,22 @@
                 <li><x-icon name="check-circle" /><span>{{ txt_html('home.maintain-updates-backups-and-monitoring-on') }}</span></li>
             </ul>
             <div class="btn-row mt-lg">
-                <a class="btn btn--primary" href="{{ route('server-enquiry') }}">{{ txt('home.get-server-help') }} <x-icon name="arrow-right" class="icon-arrow" /></a>
-                <a class="btn btn--outline" href="{{ service_link('server-maintenance') }}">{{ txt('home.see-maintenance-plans') }}</a>
+                <a class="btn btn--primary" href="{{ service_link('server-management') }}">{{ txt('home.explore-server-management') }} <x-icon name="arrow-right" class="icon-arrow" /></a>
+                <a class="btn btn--outline" href="{{ route('server-enquiry') }}">{{ txt('home.get-server-help') }}</a>
             </div>
             <p class="field-hint mt-lg">{{ txt('home.hosting-charges-are-paid-directly-to') }}</p>
         </div>
         <div class="infra-visual">@include('partials.infra-art')</div>
+    </div>
+    <div class="container">
+        <ul class="infra-links">
+            @foreach ([
+                ['vps-server-setup', 'cloud', 'vps'], ['server-management', 'shield', 'linux'], ['laravel-deployment', 'rocket', 'deploy'],
+                ['server-migration', 'refresh', 'migration'], ['server-management', 'layers', 'nginx', '#scope'], ['server-maintenance', 'calendar', 'maintenance'],
+            ] as $item)
+                <li><x-icon :name="$item[1]" /><div><p class="infra-title"><a href="{{ service_link($item[0]).($item[3] ?? '') }}">{{ txt('home.infra-'.$item[2]) }}</a></p><p>{{ txt('home.infra-'.$item[2].'-text') }}</p></div></li>
+            @endforeach
+        </ul>
     </div>
 </section>
 
@@ -276,6 +286,16 @@
                 <x-post-card :post="$post" tag="p" />
             @endforeach
         </div>
+    </div>
+</section>
+@endif
+
+{{-- Country pages --}}
+@if ($markets->isNotEmpty())
+<section class="markets" aria-label="{{ txt('home.markets-title') }}">
+    <div class="container">
+        <div><p class="markets-title">{{ txt('home.markets-title') }}</p><p>{{ txt('home.markets-text') }}</p></div>
+        <ul class="chips">@foreach ($markets as $k => $m)<li><a class="chip" href="{{ route('market', $k) }}">{{ txt('home.markets-link') }} {{ $m['in'] }}</a></li>@endforeach</ul>
     </div>
 </section>
 @endif

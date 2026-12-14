@@ -3,7 +3,7 @@
 _Last updated: 2026-12-12_
 
 ## Stage
-Live on Hostinger (aparkitsolutions.com, PHP 8.3, behind the Hostinger CDN, SSL active). **Last deployed 2026-12-12** (commit 93e9ada: Build/Deploy/Manage, admin panel, MySQL content); smoke tests passed. Server layout: release unpacked in `domains/aparkitsolutions.com/public_html` (root `.htaccess` rewrites to `public/`); the server `.env` is kept; rollback copy in `domains/aparkitsolutions.com/previous-20261212` plus `backup-20261212.tgz`.
+Live on Hostinger (aparkitsolutions.com, PHP 8.3, behind the Hostinger CDN, SSL active). **Last deployed 2026-12-14** (commit 7e2a460: home, founder, portfolio, and enquiry improvements); smoke tests passed. Server layout: release unpacked in `domains/aparkitsolutions.com/public_html` (root `.htaccess` rewrites to `public/`); the server `.env` is kept; rollback copy in `domains/aparkitsolutions.com/previous-20261214` plus the database dump `db-20261214.sql`.
 
 ## Done
 - Laravel 13 site, no database or Node; all pages (home, about, 11 services, portfolio, 9 industries, blog, contact, legal, errors)
@@ -127,7 +127,7 @@ The host rewrites into `/public`, so `/public/*` served an indexable, self-canon
 - Removed: unused dev packages (faker, pail), empty seeder/factory, `config/services.php`, `.npmrc`, unused logo file and CSS. Admin CSS is now minified too
 - The release zip no longer contains docs, scripts, test leftovers, or logs
 
-## Final improvements (2026-12-13, NOT deployed)
+## Final improvements (2026-12-13, deployed 2026-12-14)
 - Home: six server services under the infrastructure section, CTA to /server-management, links to the five country pages
 - About: founder photo, skills by area, and "11+ years" (personal) kept apart from 2024 (company); Person schema
 - Portfolio: challenge and solution for 16 more projects, restating documented facts only. The migration fills empty fields only

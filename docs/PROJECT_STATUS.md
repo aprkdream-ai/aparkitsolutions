@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 2026-12-14_
+_Last updated: 2026-12-22_
 
 ## Stage
 Live on Hostinger (aparkitsolutions.com, PHP 8.3, behind the Hostinger CDN, SSL active). **Last deployed 2026-12-14** (commit 87c5a35: GA4 and Google Ads tracking fix; only `SecurityHeaders.php` and `app.js` uploaded, old copies in `pre-ga4-20261214` next to `public_html`); smoke tests passed. Server layout: release unpacked in `domains/aparkitsolutions.com/public_html` (root `.htaccess` rewrites to `public/`); the server `.env` is kept; the 2026-12-14 rollback copy was removed at the owner's request, so roll back by deploying an earlier git commit.
@@ -135,3 +135,7 @@ The host rewrites into `/public`, so `/public/*` served an indexable, self-canon
 - Portfolio: challenge and solution for 16 more projects, restating documented facts only. The migration fills empty fields only
 - Enquiries: lead source (remembered between pages only after cookie consent) in email, admin, and CSV; optional CRM webhook (`CRM_WEBHOOK_URL`, off by default)
 - 117 tests; URLs, titles, descriptions, and canonicals unchanged on all 111 pages
+
+## Project links (2026-12-22, live)
+- Qonsistic links to https://qonsistic.com/ (owner request; the domain did not resolve yet on 2026-12-22, the client will activate it). Reco has no public link: reco.aaochaletaxi.com and qonsistic.aaochaletaxi.com point at the server IP but no subdomain or app exists there (403 / SSL error). Changed in the live DB (entries 146, 147) and in `content/projects.php`
+- logiclooms.in (portfolio) now shows 12 of these projects with their screenshots and links back to the case studies

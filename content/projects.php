@@ -55,7 +55,7 @@ $projects = [
         'solution' => 'An offline-first accounting platform covering invoices, ledgers, vouchers, and bank accounts, with GST reports, Razorpay payments, and a companion mobile app.',
         'features' => ['Offline-first design', 'Invoices, ledgers, income, and expense tracking', 'Receivables, payables, and vouchers', 'Bank account management', 'GST reports and payment workflows', 'Razorpay payment integration', 'Companion mobile app'],
         'tech' => ['Laravel', 'PHP', 'MySQL', 'JavaScript', 'REST APIs', 'Razorpay'],
-        'url' => null, // reco.aaochaletaxi.com is down (2026-12-22)
+        'url' => 'https://reco.sahrudaya.online/',
         'featured' => true,
         'spotlight' => true, // full case study on the home page
     ],

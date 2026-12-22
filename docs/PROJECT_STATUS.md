@@ -137,5 +137,5 @@ The host rewrites into `/public`, so `/public/*` served an indexable, self-canon
 - 117 tests; URLs, titles, descriptions, and canonicals unchanged on all 111 pages
 
 ## Project links (2026-12-22, live)
-- Qonsistic links to https://qonsistic.com/ (owner request; the domain did not resolve yet on 2026-12-22, the client will activate it). Reco has no public link: reco.aaochaletaxi.com and qonsistic.aaochaletaxi.com point at the server IP but no subdomain or app exists there (403 / SSL error). Changed in the live DB (entries 146, 147) and in `content/projects.php`
+- Qonsistic links to https://qonsistic.com/ (owner request; the domain did not resolve yet on 2026-12-22, the client will activate it). Reco links to https://reco.sahrudaya.online/. The old reco.aaochaletaxi.com and qonsistic.aaochaletaxi.com records point at the server IP, but no subdomain or app exists there (403 / SSL error). Changed in the live DB (entries 146, 147) and in `content/projects.php`
 - logiclooms.in (portfolio) now shows 12 of these projects with their screenshots and links back to the case studies

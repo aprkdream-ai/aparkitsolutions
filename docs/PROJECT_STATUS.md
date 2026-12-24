@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 2026-12-22_
+_Last updated: 2026-12-24_
 
 ## Stage
 Live on Hostinger (aparkitsolutions.com, PHP 8.3, behind the Hostinger CDN, SSL active). **Last deployed 2026-12-14** (commit 87c5a35: GA4 and Google Ads tracking fix; only `SecurityHeaders.php` and `app.js` uploaded, old copies in `pre-ga4-20261214` next to `public_html`); smoke tests passed. Server layout: release unpacked in `domains/aparkitsolutions.com/public_html` (root `.htaccess` rewrites to `public/`); the server `.env` is kept; the 2026-12-14 rollback copy was removed at the owner's request, so roll back by deploying an earlier git commit.
@@ -12,7 +12,7 @@ Live on Hostinger (aparkitsolutions.com, PHP 8.3, behind the Hostinger CDN, SSL 
 - Contact form: AJAX submit (`form[data-ajax]` in app.js; JSON 200/422/429/419/503; no-JS fallback = normal POST + redirect). Self-hosted math captcha (`app/Support/Captcha.php`): per-form encrypted token (answer + nonce + time), single use via a cache nonce, 2h expiry, accepts Devanagari digits. Not session-based, so multiple tabs or prefetch don't break it. Refresh endpoint `/contact/captcha`. GA event `generate_lead` on success. Visitor auto-reply `App\Mail\ContactAcknowledgement` (CONTACT_AUTOREPLY, sent via `defer()` after the response; never echoes the free-text message, to prevent spam relay)
 - Layout: container 1360px; card grids fixed at 3 columns on desktop
 - Brand logos cropped from the brand board; OG image
-- Redesigned sections: process timeline, 8-group tech grid, industry tiles (home) and cards (industries page), numbered benefit cards, simple team cards (photo, name, designation; 3 per row). Team from aparkitsolutions.com: Anil Prajapati, Rubina Khatoon, Mamta Pandey. The footer was kept in its original design at the owner's request
+- Redesigned sections: process timeline, 8-group tech grid, industry tiles (home) and cards (industries page), numbered benefit cards, simple team cards (photo, name, designation; 3 per row). Team from aparkitsolutions.com: Anil Prajapati (Founder & CEO, owner), Rubina Khatoon (CTO; roles confirmed by the owner 2026-12-24, also in the DB team entries and About Person JSON-LD), Mamta Pandey. The footer was kept in its original design at the owner's request
 - Inner-page hero redesigned (`components/page-hero.blade.php`): dark teal gradient, grid and AR-style arc, optional `<x-slot:aside>` panel (service tech, project screenshot in a browser frame, real stats, contact links, icon grids)
 - SMTP: Gmail / Google Workspace (info@aparkitsolutions.com). A real test email was sent successfully on 2026-10-19
 - `.env.production` (git-ignored, contains secrets) is shipped as `.env` by `scripts/build-release.sh`

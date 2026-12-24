@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>Sign in · APARK Admin</title>
-    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" href="{{ asset_v('favicon.ico') }}">
     <link rel="stylesheet" href="{{ asset_v('assets/css/admin.min.css') }}">
     <script src="{{ asset_v('assets/js/admin.js') }}" defer></script>
 </head>

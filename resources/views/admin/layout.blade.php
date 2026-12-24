@@ -9,7 +9,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#081E3E">
     <title>@yield('title', 'Admin') · APARK Admin</title>
-    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" href="{{ asset_v('favicon.ico') }}">
     <link rel="stylesheet" href="{{ asset_v('assets/css/admin.min.css') }}">
     <script src="{{ asset_v('assets/js/admin.js') }}" defer></script>
 </head>

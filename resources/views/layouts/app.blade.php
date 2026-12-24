@@ -11,8 +11,8 @@
     @else
         <link rel="stylesheet" href="{{ asset_v('assets/css/app.min.css') }}">
     @endif
-    <link rel="icon" href="{{ asset('assets/img/brand/favicon-48.png') }}" type="image/png" sizes="48x48">
-    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="32x32">
+    <link rel="icon" href="{{ asset_v('assets/img/brand/favicon-48.png') }}" type="image/png" sizes="48x48">
+    <link rel="icon" href="{{ asset_v('favicon.ico') }}" sizes="32x32">
     <link rel="apple-touch-icon" href="{{ asset_v('assets/img/brand/apple-touch-icon.png') }}">
     <link rel="manifest" href="{{ route('manifest') }}">
     <meta name="apple-mobile-web-app-title" content="{{ config('site.short_name') }}">
